@@ -1,0 +1,3149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课内12部名著 · 强化训练答案精讲</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  color:#3a2a32; line-height:1.85; padding-top:128px;
+  transition:background .4s;
+}
+/* 当前书的背景由 .book-page 注入到 body */
+body.themed {
+  background:
+    radial-gradient(circle at 12% 16%, #ffffff55 0 7px, transparent 8px),
+    radial-gradient(circle at 82% 30%, #ffffff44 0 6px, transparent 7px),
+    radial-gradient(circle at 40% 74%, #ffffff44 0 7px, transparent 8px),
+    var(--page-bg, linear-gradient(160deg,#ffe8f3,#ffd9ec));
+  background-attachment:fixed;
+}
+
+/* ===== 顶栏 ===== */
+.topbar {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:linear-gradient(135deg,#3a2a32,#5a3a48);
+  padding:10px 26px 0;
+  box-shadow:0 4px 20px rgba(0,0,0,.3);
+}
+.tb-title {
+  color:#fff; font-size:22px; font-family:"ZCOOL KuaiLe",cursive;
+  letter-spacing:1px; margin-bottom:8px;
+}
+.tb-title .total {
+  font-size:14px; background:#ffffff22; padding:3px 12px;
+  border-radius:12px; margin-left:10px;
+}
+/* 书目标签栏 */
+.booktabs {
+  display:flex; gap:7px; overflow-x:auto; padding-bottom:10px;
+}
+.booktabs::-webkit-scrollbar { height:5px; }
+.booktabs::-webkit-scrollbar-thumb { background:#ffffff44; border-radius:3px; }
+.booktab {
+  flex:none; cursor:pointer; border:none;
+  background:#ffffff1a; color:#fff;
+  font-family:"Noto Sans SC",sans-serif; font-size:14px; font-weight:700;
+  padding:8px 14px; border-radius:50px;
+  border:2px solid transparent; transition:all .18s; white-space:nowrap;
+}
+.booktab .bt-emoji { margin-right:3px; }
+.booktab:hover { background:#ffffff33; }
+.booktab.active {
+  background:linear-gradient(135deg,var(--bc),var(--bc2));
+  border-color:#fff;
+  box-shadow:0 3px 10px rgba(0,0,0,.35);
+  transform:scale(1.06);
+}
+
+/* ===== 书页 ===== */
+.book-page { padding:30px 46px 130px; max-width:1180px; margin:0 auto; }
+
+/* 封面 */
+.book-cover {
+  position:relative; text-align:center;
+  background:linear-gradient(165deg,#fff,#ffffffcc);
+  border:4px solid #fff; border-radius:34px;
+  padding:40px 36px 36px; margin-bottom:30px;
+  box-shadow:0 9px 0 var(--bc2), 0 13px 30px rgba(0,0,0,.22);
+}
+.book-cover::before {
+  content:""; position:absolute; inset:9px; border-radius:26px;
+  border:2.5px dashed var(--bc2); pointer-events:none;
+}
+.bc-mascot {
+  width:118px; margin:0 auto 6px; cursor:pointer;
+  filter:drop-shadow(0 5px 8px rgba(0,0,0,.25));
+  transition:transform .25s;
+  animation:bob 3s ease-in-out infinite;
+}
+.bc-mascot:hover { transform:scale(1.13) rotate(-6deg); }
+@keyframes bob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+.bc-emoji-row { font-size:24px; letter-spacing:8px; }
+.bc-title {
+  font-family:"Ma Shan Zheng",cursive; font-size:80px;
+  color:var(--bc); letter-spacing:5px; margin:4px 0;
+  text-shadow:3px 3px 0 #fff, 6px 6px 0 var(--bc2);
+}
+.bc-sub {
+  font-size:19px; color:var(--bc); font-family:"ZCOOL KuaiLe",cursive;
+}
+.bc-theme {
+  display:inline-block; margin-top:8px;
+  background:var(--bc); color:#fff; font-size:13px;
+  padding:4px 16px; border-radius:50px;
+}
+.bc-stats { display:flex; justify-content:center; gap:18px; margin-top:18px; }
+.bc-stat {
+  background:#fff; border:3px solid var(--bc2); border-radius:18px;
+  padding:12px 26px; box-shadow:0 4px 0 var(--bc2);
+}
+.bc-stat span {
+  display:block; font-size:34px; font-weight:900; color:var(--bc);
+  font-family:"ZCOOL KuaiLe",cursive;
+}
+.bc-stat label { font-size:13px; color:var(--bc); font-weight:700; }
+
+/* 隐藏笑话框 */
+.joke-box {
+  margin:18px auto 0; max-width:680px;
+  background:#fff8e8; border:2.5px dashed var(--bc2);
+  border-radius:18px; padding:12px 20px;
+}
+.joke-hint { font-size:14px; color:var(--bc); font-weight:700; }
+.joke-text {
+  font-size:17px; color:#5a3a32; font-weight:700;
+  max-height:0; overflow:hidden; opacity:0;
+  transition:max-height .4s ease, opacity .35s, margin-top .35s;
+}
+.joke-box.revealed .joke-hint { display:none; }
+.joke-box.revealed .joke-text {
+  max-height:200px; opacity:1; margin-top:4px;
+}
+
+/* 题号小导航 */
+.qnav {
+  display:flex; flex-wrap:wrap; gap:7px; justify-content:center;
+  background:#ffffffcc; border-radius:20px; padding:12px 16px;
+  margin-bottom:26px; border:2px solid var(--bc2);
+}
+.qnav-item {
+  width:38px; height:38px; display:flex; align-items:center;
+  justify-content:center; text-decoration:none;
+  background:#fff; color:var(--bc); font-weight:800; font-size:15px;
+  border-radius:50%; border:2px solid var(--bc2);
+  transition:all .15s;
+}
+.qnav-item:hover {
+  background:var(--bc); color:#fff; transform:scale(1.15);
+}
+.qnav-item.key { border-color:#f0a020; box-shadow:0 2px 0 #f0a020; }
+
+/* 题目 */
+.q-section { margin-bottom:34px; scroll-margin-top:150px; }
+.q-head-bar {
+  display:flex; align-items:center; gap:12px; margin-bottom:11px; flex-wrap:wrap;
+}
+.page-badge {
+  background:linear-gradient(135deg,var(--bc),var(--bc2)); color:#fff;
+  font-size:18px; font-weight:900; padding:7px 22px; border-radius:50px;
+  font-family:"ZCOOL KuaiLe",cursive;
+  box-shadow:0 3px 0 rgba(0,0,0,.15);
+}
+.page-type { font-size:16px; color:var(--bc); font-weight:700; }
+.q-score {
+  background:#fff4d6; color:#c77d00; font-size:13px; font-weight:800;
+  padding:4px 13px; border-radius:50px; border:2px solid #ffd98a;
+}
+.key-label {
+  background:linear-gradient(135deg,#ffb340,#ff9d3d); color:#fff;
+  font-size:13px; font-weight:900; padding:5px 14px; border-radius:50px;
+  box-shadow:0 2px 0 #d97e1c;
+}
+
+.q-card {
+  position:relative;
+  background:#fffdfb; border-radius:24px; padding:26px 30px;
+  border:3px solid var(--bc2);
+  box-shadow:0 6px 0 var(--bc2), 0 9px 22px rgba(0,0,0,.14);
+}
+.q-card.key-card {
+  border:3px solid #f0a020;
+  background:linear-gradient(150deg,#fffdfb,#fff8e8);
+  box-shadow:0 6px 0 #f0a020, 0 9px 26px rgba(240,160,32,.3);
+}
+.card-mascot {
+  position:absolute; top:-40px; right:18px; width:74px;
+  filter:drop-shadow(0 4px 6px rgba(0,0,0,.3));
+  animation:bob 3.4s ease-in-out infinite;
+}
+
+.q-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.q-number {
+  width:48px; height:48px; flex:none;
+  background:linear-gradient(135deg,var(--bc),var(--bc2)); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px; font-weight:900; border-radius:50%;
+  font-family:"ZCOOL KuaiLe",cursive;
+  box-shadow:0 3px 0 rgba(0,0,0,.2);
+}
+.q-tag {
+  background:#0000000d; color:var(--bc);
+  font-size:14px; font-weight:700; padding:6px 15px; border-radius:50px;
+}
+.q-stem-label {
+  font-size:14px; color:var(--bc); font-weight:800; margin-bottom:6px;
+}
+.q-content {
+  font-size:16px; color:#5a4a52; line-height:1.95;
+  background:#faf6f2; border:2px dashed var(--bc2);
+  padding:14px 18px; border-radius:14px; margin-bottom:20px;
+}
+.q-content .bookname { color:var(--bc); font-weight:700; }
+
+.answer-box {
+  background:linear-gradient(160deg,#fff,#fdf3f8);
+  border:3px solid var(--bc2); border-radius:18px; padding:18px 22px;
+}
+.answer-label {
+  display:inline-block;
+  background:linear-gradient(135deg,var(--bc),var(--bc2)); color:#fff;
+  font-size:15px; font-weight:900; padding:6px 20px;
+  border-radius:50px; margin-bottom:12px;
+  font-family:"ZCOOL KuaiLe",cursive;
+  box-shadow:0 3px 0 rgba(0,0,0,.18);
+}
+.ans-line {
+  font-size:22px; font-weight:700; color:#3a2a32;
+  line-height:2.05; margin-bottom:10px;
+}
+.key-card .ans-line { font-size:23px; }
+.ans-line:last-child { margin-bottom:0; }
+
+/* 高亮三色 */
+.hl-quote {
+  background:#fff176; color:#d6307f; font-weight:900;
+  padding:1px 4px; border-radius:5px;
+}
+.hl-book { color:#1565c0; font-weight:900; }
+.hl-term {
+  color:#8e24aa; font-weight:900; border-bottom:2.5px dotted #ba68c8;
+}
+.hl-quote .hl-term, .hl-quote .hl-book,
+.hl-book .hl-term, .hl-term .hl-book {
+  color:inherit; font-weight:inherit;
+  border-bottom:none; background:transparent; padding:0;
+}
+
+/* 返回顶部 */
+.totop {
+  position:fixed; right:28px; bottom:30px; z-index:95;
+  width:56px; height:56px; border-radius:50%;
+  background:#3a2a32; color:#fff; border:3px solid #fff;
+  font-size:22px; cursor:pointer; display:none;
+  box-shadow:0 5px 16px rgba(0,0,0,.4);
+}
+.totop:hover { transform:scale(1.12); }
+
+@media (max-width:700px) {
+  body { padding-top:140px; }
+  .book-page { padding:20px 14px 110px; }
+  .bc-title { font-size:52px; }
+  .q-card { padding:20px 16px; }
+}
+</style>
+</head>
+<body class="themed">
+
+<div class="topbar">
+  <div class="tb-title">📚 课内名著 · 强化训练答案精讲
+    <span class="total">共 12 部 · 97 题</span>
+  </div>
+  <div class="booktabs">
+    <button class="booktab active" data-book="shuihu" style="--bc:#ff3d9a;--bc2:#ff6fb5"><span class="bt-emoji">🎀</span>《水浒传》</button>
+<button class="booktab" data-book="zhaohua" style="--bc:#e07b39;--bc2:#f0a868"><span class="bt-emoji">🍂</span>《朝花夕拾》</button>
+<button class="booktab" data-book="xiyou" style="--bc:#d4a017;--bc2:#e8c34a"><span class="bt-emoji">🐵</span>《西游记》</button>
+<button class="booktab" data-book="luotuo" style="--bc:#8d6e4a;--bc2:#b89b73"><span class="bt-emoji">🐫</span>《骆驼祥子》</button>
+<button class="booktab" data-book="gangtie" style="--bc:#c0392b;--bc2:#e05d4d"><span class="bt-emoji">⚙️</span>《钢铁是怎样炼成的》</button>
+<button class="booktab" data-book="hongxing" style="--bc:#b71c1c;--bc2:#d84a4a"><span class="bt-emoji">⭐</span>《红星照耀中国》</button>
+<button class="booktab" data-book="hongyan" style="--bc:#7b241c;--bc2:#a8463c"><span class="bt-emoji">🔥</span>《红岩》</button>
+<button class="booktab" data-book="jingdian" style="--bc:#1e6091;--bc2:#4a86b0"><span class="bt-emoji">📜</span>《经典常谈》</button>
+<button class="booktab" data-book="kunchong" style="--bc:#2e7d32;--bc2:#5aa85e"><span class="bt-emoji">🐞</span>《昆虫记》</button>
+<button class="booktab" data-book="jianai" style="--bc:#6a1b9a;--bc2:#9551b5"><span class="bt-emoji">🌹</span>《简爱》</button>
+<button class="booktab" data-book="tangshi" style="--bc:#00838f;--bc2:#3aa8b2"><span class="bt-emoji">🌙</span>《唐诗三百首》</button>
+<button class="booktab" data-book="rulin" style="--bc:#5d4037;--bc2:#897061"><span class="bt-emoji">🖌️</span>《儒林外史》</button>
+  </div>
+</div>
+
+
+    <div class="book-page" id="page-shuihu" data-book="shuihu" style="display:block;
+         --bc:#ff3d9a;--bc2:#ff6fb5;--bg1:#ffd9ec;--bg2:#ffe8f3">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-shuihu" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+        <div class="bc-emoji-row">🎀</div>
+        <h1 class="bc-title">《水浒传》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">猛男粉·HelloKitty可爱风</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>22</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>12</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-shuihu">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 宋江最大的爱好是“及时雨”——所以梁山好汉从来不用查天气预报。</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#shuihu-q1">1</a><a class="qnav-item" href="#shuihu-q2">2</a><a class="qnav-item" href="#shuihu-q3">3</a><a class="qnav-item" href="#shuihu-q4">4</a><a class="qnav-item" href="#shuihu-q5">5</a><a class="qnav-item" href="#shuihu-q6">6</a><a class="qnav-item" href="#shuihu-q7">7</a><a class="qnav-item" href="#shuihu-q8">8</a><a class="qnav-item" href="#shuihu-q9">9</a><a class="qnav-item" href="#shuihu-q10">10</a><a class="qnav-item key" href="#shuihu-q11">11</a><a class="qnav-item key" href="#shuihu-q12">12</a><a class="qnav-item key" href="#shuihu-q13">13</a><a class="qnav-item key" href="#shuihu-q14">14</a><a class="qnav-item key" href="#shuihu-q15">15</a><a class="qnav-item key" href="#shuihu-q16">16</a><a class="qnav-item key" href="#shuihu-q17">17</a><a class="qnav-item key" href="#shuihu-q18">18</a><a class="qnav-item key" href="#shuihu-q19">19</a><a class="qnav-item key" href="#shuihu-q20">20</a><a class="qnav-item key" href="#shuihu-q21">21</a><a class="qnav-item key" href="#shuihu-q22">22</a></div>
+
+      
+        <section class="q-section" id="shuihu-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空题</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空题</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">中国第一部歌颂农民起义的长篇章回体小说是____写的<span class="bookname">《水浒传》</span>。它描写了北宋末年以____为首的108位英雄好汉被逼上梁山的经过，鲜明地表现了“____”的主题。被逼上梁山的起义军打出“____”的大旗，做了许多惊天动地的大事。<span class="bookname">《水浒传》</span>以第71回为界，可分为前后两个部分，第1回是引子，第2~71回写____的故事，第71回之后写____的故事。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">施耐庵　宋江　<span class="hl-quote">“<span class="hl-term">官逼民反</span>”</span>　<span class="hl-quote">“<span class="hl-term">替天行道</span>”</span>　各路英雄好汉被迫造反、最终被逼上梁山　梁山好汉受招安、征辽、征方腊</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空题</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空题</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《水浒传》</span>中共有____将，其中天罡星共____人，地煞星共____人。朝廷大将____摆下“连环马”大破宋公明，梁山好汉____最后破了“连环马”。梁山泊的寨主先后共有三位，他们依次是____、____、____。梁山好汉议事的大厅，原来称“____”，宋江任寨主后改为“____”。<span class="bookname">《水浒传》</span>中第一个出场的好汉是____（称号＋姓名），最后一个出场的好汉是“紫髯伯”皇甫端。征方腊时，曾身穿龙袍乱闯的英雄是____。被逼上梁山的“逼”字在____身上体现得最明显。梁山好汉中强烈反对招安的主要有____、____、____；主张招安的首领有____、____。<span class="bookname">《水浒传》</span>中曾有两位好汉单人劫法场，他们是李逵和____，他们营救的分别是____和____。有两位打虎英雄，在景阳冈打虎的是____，在沂岭杀四虎的是____。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">一百零八　三十六　七十二　呼延灼　徐宁　王伦　晁盖　宋江　聚义厅　忠义堂　<span class="hl-quote">“九纹龙”</span>史进　阮小七　林冲　李逵　武松　鲁智深　宋江　吴用　石秀　宋江　卢俊义　武松　李逵</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空题</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空题</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">宋江人称“____”，协助____等人逃脱官府缉拿后，梁山泊送来了信件和谢金，被其侍妾____发现并要挟，无奈杀了侍妾后被逼上梁山。他有根深蒂固的____思想，在其成了梁山首领后还时刻想着____，导致起义失败，最终被____用毒酒害死，死前恐____再叛朝廷，将其毒死。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-quote">“及时雨”</span>　晁盖　阎婆惜　忠君　招安　高俅　李逵</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">识记·填空题</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">识记·填空题</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">吴用人称“____”，与晁盖等人智取生辰纲后上梁山，激林冲火并____；劫法场救____、____；三打____；攻取____等。被宋江夸为“____”，大聚义时坐第____把交椅。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-quote">“智多星”</span>　王伦　宋江　戴宗　祝家庄　大名府　<span class="hl-quote">“赛诸葛”</span>　三</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">识记·填空题</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">识记·填空题</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">鲁智深原名____，绰号“____”，他在渭州三拳打死____，后为避官府追捕到____出家为僧。他在相国寺____，后在野猪林救下____。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">鲁达　<span class="hl-quote">“花和尚”</span>　镇关西　五台山　倒拔垂杨柳　林冲</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">识记·填空题</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">识记·填空题</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">绰号“豹子头”的____，是上层人物被逼上梁山的典型代表。他原为东京____，一直____、____（性格）。____调戏其妻子未果，高俅设计其误入____，刺配沧州，途中在____差点丧命。高俅父子又派人火烧____，林冲在忍无可忍之下杀了差拨、富安、陆谦后雪夜上梁山。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">林冲　八十万禁军教头　安分守己　逆来顺受　高衙内　白虎堂　野猪林　草料场</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q7">
+          <div class="q-head-bar">
+            <span class="page-badge">第 7 题</span>
+            <span class="page-type">识记·填空题</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">7</span>
+              <span class="q-tag">识记·填空题</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">武松绰号“____”，又称____，是下层英雄好汉中最富有血性和传奇色彩的人物。他崇尚的是____。从为兄报仇开始，武松斗杀____、醉打____、大闹____、血溅____、除恶____，一步步走向反抗道路。投奔梁山前曾落草____，受招安后，在攻打____时，失去左臂，最后出家为僧。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-quote">“行者”</span>　武二郎　忠义、有仇必报、知恩图报　西门庆　蒋门神　飞云浦　鸳鸯楼　蜈蚣岭　二龙山　方腊</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q8">
+          <div class="q-head-bar">
+            <span class="page-badge">第 8 题</span>
+            <span class="page-type">识记·填空题</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">8</span>
+              <span class="q-tag">识记·填空题</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">____号称“黑旋风”，小名____。所用武器是两把____，他力大如牛，但险些被冒充他的____所害。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">李逵　铁牛　板斧　李鬼</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q9">
+          <div class="q-head-bar">
+            <span class="page-badge">第 9 题</span>
+            <span class="page-type">识记·填空题</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">9</span>
+              <span class="q-tag">识记·填空题</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">杨志本是三代将门之后，不料先是失陷了“____”，后又因杀____被发配充军。____赏识杨志，把____的重任交托给他，他因为急功近利、粗暴蛮横，结果被____、____等好汉设计劫走了生辰纲。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">花石纲　牛二　梁中书　押送生辰纲　吴用　晁盖</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q10">
+          <div class="q-head-bar">
+            <span class="page-badge">第 10 题</span>
+            <span class="page-type">识记·填空题</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">10</span>
+              <span class="q-tag">识记·填空题</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《水浒传》</span>中有三员女将，她们的绰号及名字分别是：母大虫顾大嫂、____、____。身怀绝技的三位英雄是：善盗的鼓上蚤____、善射的小李广____、善行的神行太保____。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">一丈青扈三娘　母夜叉孙二娘　时迁　花荣　戴宗</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q11">
+          <div class="q-head-bar">
+            <span class="page-badge">第 11 题</span>
+            <span class="page-type">阅读·情节探究</span>
+            <span class="q-score">💯 7分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">11</span>
+              <span class="q-tag">阅读·情节探究</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">阅读<span class="bookname">《水浒传》</span>中的两个片段，完成题目。<br>【片段一】那两间草厅已被雪压倒了。林冲寻思：“怎地好？”放下花枪、葫芦在雪里，恐怕火盆内有火炭延烧起来，搬开破壁子，探半身入去摸时，火盆内火种都被雪水浸灭了。<br>【片段二】杨志道：“都管，你不知，这里正是强人出没的去处，地名做黄泥冈。闲常太平时节，白日里兀自出来劫人，休道是这般光景，谁敢在这里停脚！”<br>（1）林冲要确认“火种都被雪水浸灭了”，是“怕”____被烧毁；杨志不敢在黄泥冈“停脚”，是“怕”____被劫。（2分）<br>（2）有人说，林冲和杨志的“怕”，本质上是一致的。你同意吗？请陈述理由。（5分）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">（1）草料场　生辰纲</p><p class="ans-line">（2）示例一：同意。（1分）二人都怕升迁之梦受到影响，其本质是一致的。此时的林冲还怀有安稳服刑，以后慢慢升迁之梦；若看管的草料场被烧毁，不仅梦想断送，自己也将是死罪。（2分）此时的杨志还怀有光宗耀祖、封妻荫子的梦想，若押送的生辰纲被劫，不仅梦想断送，自己也将获罪。（2分）</p><p class="ans-line">示例二：不同意。（1分）此时的林冲只想做个平常人，安稳度日，了此一生；若草料场被烧，自己的这一愿望不但无法实现，还将葬送性命。（2分）此时的杨志还怀有光宗耀祖、封妻荫子的梦想，若押送的生辰纲被劫，不仅梦想断送，自己也将获罪。（2分）</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q12">
+          <div class="q-head-bar">
+            <span class="page-badge">第 12 题</span>
+            <span class="page-type">阅读·情节探究</span>
+            <span class="q-score">💯 4分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">12</span>
+              <span class="q-tag">阅读·情节探究</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">下面是关于<span class="bookname">《水浒传》</span>中水泊梁山108个好汉的大数据统计。请根据这些统计，结合小说的主题与写作背景，写出你分析与探究的结果。<br>【数据统计】108个好汉上山前的身份（职业）分类统计：地主、富商、隐士等5人，占比约5%；下层官吏等33人，占比约30%；农民、无业游民、手工业者、渔民、猎户等70人，占比约65%。最终，这108人都接受了招安。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">示例：被逼上梁山的108个好汉身份多种多样，反映了当时社会各阶层都遭受压迫，突出了<span class="hl-quote">“<span class="hl-term">官逼民反</span>”</span>的主题；来自社会底层的百姓占比最大，由此可看出社会底层的民众所受压迫更多，进一步突出了<span class="hl-quote">“<span class="hl-term">官逼民反</span>”</span>的主题；108个好汉都接受了招安，反映出当时时代背景下<span class="hl-quote">“忠君”</span>思想的根深蒂固。（任答两点即可）</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q13">
+          <div class="q-head-bar">
+            <span class="page-badge">第 13 题</span>
+            <span class="page-type">阅读·情节探究</span>
+            <span class="q-score">💯 8分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">13</span>
+              <span class="q-tag">阅读·情节探究</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">阅读<span class="bookname">《水浒传》</span>部分目录，探究“走”与“上”。<br>【目录】第三回　史大郎夜走华阴县　鲁提辖拳打镇关西｜第十一回　朱贵水亭施号箭　林冲雪夜上梁山｜第三十一回　张都监血溅鸳鸯楼　武行者夜走蜈蚣岭<br>小语：其他人的“逃”都是用“走”，怎么就林冲用了“上”呢？<br>小文：我认为除了上山意味外，还有其他原因：（1）________（2分）<br>小语：我很好奇，为什么<span class="bookname">《水浒传》</span>中很多人物活动都发生在夜间？（6分）<br>小文：这个就简单啦，让我以这三回为例，从小说环境的作用来回答。（2）________</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">（1）示例：林冲此时对黑暗的朝廷已然心如死灰，<span class="hl-quote">“上”</span>字显示出林冲与朝廷决裂的坚定与悲壮，也暗示了林冲性格的转变——由隐忍走向反抗。</p><p class="ans-line">（2）①借黑夜的遮蔽性使得情节合理化，为人物提供了活动时空背景，如史大郎在黑夜中杀出一条血路，黑夜为逃避官兵的追捕提供了最大的可能性。②黑夜深化了人物形象，如林冲雪夜上梁山，带有几分被逼无奈的仓皇感。同时更多的是在黑夜中的从容，标志着林冲的性格的转变。③黑夜暗喻社会环境，强调了当时社会的黑暗，在一定程度上揭示了<span class="hl-quote">“<span class="hl-term">官逼民反</span>”</span>的主旨。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q14">
+          <div class="q-head-bar">
+            <span class="page-badge">第 14 题</span>
+            <span class="page-type">阅读·典型人物</span>
+            <span class="q-score">💯 4分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">14</span>
+              <span class="q-tag">阅读·典型人物</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《水浒传》</span>刻画了许多栩栩如生的人物，有些人物的性格既有共性也有个性。请从鲁智深和李逵、林冲和武松两组人物中任选一组，分析他们性格的异同。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">示例一：鲁智深和李逵。相同点：疾恶如仇，侠肝义胆，脾气火爆。（2分）不同点：鲁智深粗中有细，豁达明理；李逵头脑简单，直爽率真。（2分）</p><p class="ans-line">示例二：林冲和武松。相同点：刚烈正直，有勇有谋。（2分）不同点：林冲安分守己，循规蹈矩；武松崇武尚义，有恩必报，有仇必复，是英雄好汉中最富有血性的一个。（2分）</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q15">
+          <div class="q-head-bar">
+            <span class="page-badge">第 15 题</span>
+            <span class="page-type">阅读·典型人物</span>
+            <span class="q-score">💯 6分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">15</span>
+              <span class="q-tag">阅读·典型人物</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">离开故乡绍兴，鲁迅走向了更广阔的天地，从南京到日本东京，再到仙台，因“匿名信”“看电影”事件，他决定弃医从文，立志改变国民精神。<span class="bookname">《水浒传》</span>中也有一片广阔的天地，请你任选以下两个人物概述其在相关地点的重要人生转变。<br>鲁达（渭州状元桥）　林冲（沧州山神庙）　杨志（济州黄泥冈）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">示例：鲁达（渭州状元桥）：鲁达在渭州状元桥为金翠莲父女打抱不平，三拳打死镇关西，为躲避官府追捕到五台山出家为僧，法号智深。这一事件标志着鲁达从一名提辖官转变为一位行侠仗义、疾恶如仇的和尚，此后开启了他传奇的一生。</p><p class="ans-line">林冲（沧州山神庙）：林冲在沧州山神庙因风雪之夜避雪，偶然间得知了高俅等人对自己的阴谋，愤而杀死陆虞候等人，彻底走上了反抗的道路。这一事件是林冲性格转变的关键节点，从此他不再隐忍退让，而是积极反抗不公。</p><p class="ans-line">杨志（济州黄泥冈）：杨志在济州黄泥冈因吴用等人的<span class="hl-quote">“智取生辰纲”</span>而失陷了花石纲，这不仅让他失去了官位，还陷入了走投无路的境地。这一事件对杨志的打击极大，但也促使他更加坚定地寻求出路，最终走上了落草为寇的道路。（任选两人作答）</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q16">
+          <div class="q-head-bar">
+            <span class="page-badge">第 16 题</span>
+            <span class="page-type">专题·英雄形象塑造</span>
+            <span class="q-score">💯 4分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">16</span>
+              <span class="q-tag">专题·英雄形象塑造</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">小语家附近的“南孔书屋”将举办暑期讲故事比赛，大家帮助小语备战本次比赛，请你把讨论内容补充完整。<br>小语：我梳理了<span class="bookname">《林教头风雪山神庙》</span>的故事情节，你们给我提点建议吧。<br>小文：<span class="bookname">《林教头风雪山神庙》</span>很适合讲故事比赛。林冲历经磨难，隐忍不发，最后忍无可忍，手刃仇敌，大快人心。讲这个故事要像说书人那样，用悬念、巧合、跌宕起伏的情节，紧紧抓住听众的心。<br>小花：我觉得情节图里“（1）____”和“（2)____”这两个情节的顺序应该调换。<br>小文：情节图还要注明另一个巧合（3）____，突出情节的曲折离奇。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">（1）改守草料场　（2）林冲怒寻未果　（3）草厅被大雪压塌，林冲改投山神庙（2分）</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q17">
+          <div class="q-head-bar">
+            <span class="page-badge">第 17 题</span>
+            <span class="page-type">专题·英雄形象塑造</span>
+            <span class="q-score">💯 10分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">17</span>
+              <span class="q-tag">专题·英雄形象塑造</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">胡适评价<span class="bookname">《水浒传》</span>是一部永不会磨灭的奇书，书中的人物、故事都交织着奇幻色彩。根据你的阅读体验，完成以下“水浒传奇色彩”专题探究。<br>（1）【奇人】你认为梁山泊哪位好汉最具“传奇性的英雄性格及特征”？请结合人物故事，谈谈他传奇性的英雄性格及特征体现在哪里。（4分）<br>（2）【奇梦】纵观<span class="bookname">《水浒传》</span>全书，宋江做了两个有关九天玄女的梦，请简要分析这两个梦在塑造宋江个性方面有何作用。（6分）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">（1）示例：我认为公孙胜最具<span class="hl-quote">“传奇性的英雄性格及特征”</span>。（1分）作为最早上梁山的好汉之一，公孙胜<span class="hl-quote">“自幼乡中好习枪棒，学成武艺多般”</span>。除了武艺高强之外，他还学得一身道术，在攻打高唐州时，他用法术攻破高廉妖术；攻打芒砀山时，他又摆下八阵图降魔；二败高太尉时，他作法祭风，协助刘唐火烧官船，种种道术可见其传奇特性。（3分）</p><p class="ans-line">（2）宋江第一次梦见玄女，玄女助他脱险并赐他三卷天书，不仅要求宋江<span class="hl-quote">“<span class="hl-term">替天行道</span>”</span>，而且要求他委曲隐忍，南征北战，无怨无悔。可以说正是玄女的暗示，才有宋江后来的百般隐忍和最终接受招安。后来宋江又在梦中得玄女传授破阵之法，帮助宋江大破辽军，并要求其坚守忠义、保国安民。这种<span class="hl-term">反复</span>劝告，不仅勾勒出宋江一生的忠义之气，也为他个性的隐忍求全埋下<span class="hl-term">伏笔</span>。（3分）</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q18">
+          <div class="q-head-bar">
+            <span class="page-badge">第 18 题</span>
+            <span class="page-type">专题·英雄形象塑造</span>
+            <span class="q-score">💯 14分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">18</span>
+              <span class="q-tag">专题·英雄形象塑造</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《水浒传》</span>中的英雄好汉各有绰号，这些绰号透露着人物性格，请你完成下表。<br>（1）【利用多个绰号，隐喻人物的多面性】<span class="bookname">《水浒传》</span>中，宋江有四个绰号，分别是“呼保义”“及时雨”“孝义黑三郎”“黑宋江”。这些绰号勾勒出一个怎样的宋江？（4分）<br>（2）【利用词语的引申义，暗示人物的个性】在阅读<span class="bookname">《水浒传》</span>的过程中，同学们发现了几个带“病”字的人物绰号，如“病尉迟”孙立、“病关索”杨雄、“病大虫”薛永。有的同学将这里的“病”字解释为“不健康”“疾病”。你赞同这种解释吗？请写出你的看法。（“病”：①生理上或心理上发生不正常状态。②害处，私弊。③缺点，错误。④祸害，损害。⑤责备，不满。）（5分）<br>（3）【利用词语的隐喻义，丰富人物形象】作者在给好汉取绰号时，借用了一些具有隐喻义的词语，在契合人物外貌特征的同时，来暗示人物个性，进而丰富人物形象。请结合【链接材料】，分析“花和尚”这一绰号的妙处。（5分）<br>【链接材料】随着宋代市民阶层的日益发展壮大，代表市民阶层的许多观念开始受到人们的垂青和欣赏。如人们把那些肆意女色而又跋扈横行的纨绔子弟称为“花花太岁”。这是当时用于人称的“花”字的第一种意思。而第二种意思既与第一种意思相联，又与文身有关。“花腿”是指京城中那些文身的浮浪子弟。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">（1）从绰号中的<span class="hl-quote">“黑”</span>字，可见其肤色黝黑的外貌特征；<span class="hl-quote">“黑”</span>还有坏、狠毒的意思，暗示宋江性格中阴险、狠毒的一面。从<span class="hl-quote">“及时雨”</span>这一绰号，可见宋江仗义疏财、扶危济困，好像天上下的及时雨一样能救万物。从<span class="hl-quote">“孝义”</span>两字，可以看出宋江讲求孝道，重义气的特点。让别人称呼自己<span class="hl-quote">“保义郎”</span>，则展现出他对朝廷的忠诚之心。（每点1分）</p><p class="ans-line">（2）示例：我不赞同这种解释。这些绰号利用了<span class="hl-quote">“病”</span>字的引申义，有超过、赛过的意思。<span class="hl-quote">“病关索”</span>就是关索看了都犯愁，<span class="hl-quote">“病尉迟”</span>的意思是超过尉迟恭，<span class="hl-quote">“病大虫”</span>指比老虎还厉害。（3分）这些绰号体现出好汉们英勇的特点，也表现出他们对<span class="hl-quote">“关索”</span><span class="hl-quote">“尉迟”</span><span class="hl-quote">“大虫”</span>的蔑视，展现出自大狂妄的一面。（2分）（如果回答赞同，则从人物的<span class="hl-quote">“微黄面色”</span><span class="hl-quote">“淡黄面皮”</span>以及困窘的生活等方面来谈）</p><p class="ans-line">（3）<span class="hl-quote">“花和尚”</span>是鲁智深的绰号。（1分）<span class="hl-quote">“和尚”</span>指鲁智深的身份，在<span class="hl-quote">“和尚”</span>前加一<span class="hl-quote">“花”</span>字，既指鲁智深背上有花绣，又暗示鲁智深放荡不羁的性格。（2分）<span class="hl-quote">“花”</span>与<span class="hl-quote">“和尚”</span>这两个相去甚远的概念在鲁智深身上实现了统一，这就使得鲁智深的形象多变而丰满，真是妙不可言。（2分）</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q19">
+          <div class="q-head-bar">
+            <span class="page-badge">第 19 题</span>
+            <span class="page-type">专题·英雄形象塑造</span>
+            <span class="q-score">💯 4分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">19</span>
+              <span class="q-tag">专题·英雄形象塑造</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">作者虽有意让鲁达、武松“遥遥相对”，却也十分注意表现他们的个性。请阅读以下选段，分析作者是如何展现人物个性的。<br>【选段】饮筵间，鲁智深道：“贺太守那厮好没道理！我明日与你去州里打死那厮罢。”武松道：“哥哥不得造次！我和你星夜回梁山泊去报知，请宋公明领大队人马来打华州，方可救得史大官人。”鲁智深叫道：“等俺去山寨里叫得人来，史家兄弟性命不知那里去了！”武松道：“便杀得贺太守，也怎地救得史大官人？”武松却断然不肯放鲁智深去。朱武也劝道：“吾师且息怒！武都头也论得是。”鲁智深焦躁起来，便道：“都是你这般慢性的人，以此送了俺史家兄弟！你也休去梁山泊报知，看洒家去如何！”众人那里劝得住，当晚又谏不从。明早，起个四更，提了禅杖，带了戒刀，径奔华州去了。武松道：“不听我说，此去必然有失。”</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">通过语言、<span class="hl-term">动作描写</span>，（1分）如<span class="hl-quote">“打死那厮”</span><span class="hl-quote">“都是你这般慢性的人，以此送了俺史家兄弟”</span>等个性化的语言，<span class="hl-quote">“起个四更，提了禅杖，带了戒刀，径奔华州”</span>等个性化行为，展现鲁智深讲义气、疾恶如仇、鲁莽急躁的特点。（2分）武松则不断劝说鲁智深，让他不要莽撞行事，这体现了武松谨慎、心思细密的特点。（1分）</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q20">
+          <div class="q-head-bar">
+            <span class="page-badge">第 20 题</span>
+            <span class="page-type">专题·悲剧探因</span>
+            <span class="q-score">💯 2分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">20</span>
+              <span class="q-tag">专题·悲剧探因</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《水浒传》</span>是一曲忠义英雄的悲歌，同学们把书中的悲剧式英雄分为四类，请你补充完整。<br>悲剧类型 / 代表人物：忠义无法双全 → 美髯公朱仝、及时雨宋江等｜有才华但无用武之地 → 智多星吴用、圣手书生萧让、玉臂匠金大坚等｜命运坎坷 → ①____等｜事业未成而殒灭 → ②____等。</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">①豹子头林冲　②托塔天王晁盖</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q21">
+          <div class="q-head-bar">
+            <span class="page-badge">第 21 题</span>
+            <span class="page-type">专题·悲剧探因</span>
+            <span class="q-score">💯 5分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">21</span>
+              <span class="q-tag">专题·悲剧探因</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">请从以下人物中任选一位，从个人性格、遭遇与时代背景等方面简要评析其悲剧命运的成因。<br>A.宋江　B.吴用　C.林冲　D.李逵</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">示例一：宋江的思想和性格在其复杂的一生中始终具有两重性，即反抗性和妥协性，这样的两重性注定了人物的悲剧命运。由于重义，他能够救困扶危，反对强暴，结交绿林好汉。这是他走上反抗道路的思想基础。但由于他出身地主家庭，身为官府小吏，与统治阶级有着千丝万缕的联系，因而他又有着浓厚的封建思想、正统的道德观念和忠君思想，表现出严重的妥协性，最终接受招安，导致梁山泊好汉损失殆尽、自己被毒身亡、起义归于失败的悲剧结局。</p><p class="ans-line">示例二：林冲原是东京八十万禁军教头，但<span class="hl-quote">“空有一身本事，不遇明主，屈沉小人之下”</span>。高衙内明目张胆地调戏他的妻子，他隐忍不发；后来在高俅父子处心积虑地多次阴谋陷害下，他依然隐忍不反抗。直到<span class="hl-quote">“火烧草料场”</span>一节，他才看清了高俅之流对其斩尽杀绝的狰狞面目，终于杀死了仇人，决然地走上了起义的道路。空有一身武艺，却被统治阶级逼得家破人亡，只能<span class="hl-quote">“落草为寇”</span>，可见其人生的悲剧色彩。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="shuihu-q22">
+          <div class="q-head-bar">
+            <span class="page-badge">第 22 题</span>
+            <span class="page-type">专题·传奇英雄的刻画艺术</span>
+            <span class="q-score">💯 27分</span><span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="98" rx="34" ry="7" fill="#f7b6cf" opacity="0.5"/>
+ <path d="M22 30 L20 4 L48 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M98 30 L100 4 L72 24 Z" fill="#fff" stroke="#e58bb0" stroke-width="3" stroke-linejoin="round"/>
+ <ellipse cx="60" cy="56" rx="42" ry="36" fill="#fff" stroke="#e58bb0" stroke-width="3"/>
+ <ellipse cx="44" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <ellipse cx="76" cy="56" rx="5" ry="7" fill="#3a2a30"/>
+ <circle cx="45.5" cy="53" r="1.8" fill="#fff"/><circle cx="77.5" cy="53" r="1.8" fill="#fff"/>
+ <ellipse cx="33" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="87" cy="68" rx="7" ry="4.5" fill="#ffc2da"/>
+ <ellipse cx="60" cy="65" rx="4" ry="3" fill="#ff9ec4"/>
+ <path d="M16 58 L34 60 M16 68 L34 67 M104 58 L86 60 M104 68 L86 67" stroke="#e58bb0" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+ <path d="M88 30 q-12 -10 -16 4 q14 8 16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <path d="M88 30 q12 -10 16 4 q-14 8 -16 -4 Z" fill="#ff5fa2" stroke="#d63384" stroke-width="2"/>
+ <circle cx="88" cy="32" r="5" fill="#ff8cc0" stroke="#d63384" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">22</span>
+              <span class="q-tag">专题·传奇英雄的刻画艺术</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《水浒传》</span>是一部英雄传奇小说，它通过塑造英雄人物，反映了特定历史时期的社会生活，寄托了作家的理想和愿望。<span class="bookname">《水浒传》</span>成功地塑造了神态各异、光彩夺目的英雄形象，标志着中国古代小说在塑造个性化的典型人物方面的重大进展。班级开展<span class="bookname">《水浒传》</span>人物塑造艺术探究活动，请你参与。<br>（1）【类型化】早期长篇白话小说，人物有类型化的倾向。譬如<span class="bookname">《水浒传》</span>中便塑造了很多具有侠义精神的人物（回目：第三回 史大郎夜走华阴县·鲁提辖拳打镇关西；第四回 小霸王醉入销金帐·花和尚大闹桃花村；第六回 九纹龙剪径赤松林·鲁智深火烧瓦罐寺；第十八回 美髯公智稳插翅虎·宋公明私放晁天王；第二十九回 施恩重霸孟州道·武松醉打蒋门神）。请根据列举的回目，结合具体情节谈谈他们“侠义”精神的体现。（5分）<br>（2）【个性化】<span class="bookname">《水浒传》</span>在塑造这些粗豪、侠义的人物时，也非常注重表现他们的共性和个性。像鲁达、李逵同是性急粗鲁之人，但两人的辨识度很高。请结合文段（文段一：鲁达为金氏父女打抱不平的对话；文段二：李逵戳倒卖唱女子的情节），体会两人鲜明的个性特征。（6分）<br>（3）【动态化】<span class="bookname">《水浒传》</span>是如何实现人物形象的动态化描写的？请以武松为例，联系文段（甲：第三十二回武松语；乙：第七十二回武松语；丙：第九十九回武松对宋江语），加以概述。（动态化描写：指在故事的发展中展示人物性格及其变化。）（6分）<br>（4）【矛盾化】宋江视李逵为兄弟，却在最后将其毒死。你如何理解宋江的选择？阅读文段（文段一：宋江惜吴用、众弟兄；文段二：宋江对李逵交代后事），并结合整本书相关情节，阐述你的看法。（5分）<br>（5）【复杂化】<span class="bookname">《水浒传》</span>中塑造了不少传奇式的英雄，传奇式的英雄包含着现实基础上的理想化，表现为超人与凡人相结合。请结合助读材料，谈谈作者是怎样体现武松“超人与凡人结合”的特点的。（5分）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">（1）第三回中，鲁智深听闻金氏父女对郑屠的控诉，主动赠送银两，亲自保护他们逃离虎口，并三拳打死郑屠为民除害。之后的<span class="hl-quote">“大闹桃花村”</span>为刘太公解逼婚之忧、<span class="hl-quote">“火烧瓦罐寺”</span>除掉作恶的和尚道人，都体现了他爱憎分明的立场和路见不平拔刀相助的<span class="hl-term">侠义精神</span>。第十八回中，晁盖等人劫生辰纲的事迹败露，宋江便飞马报信给晁盖，让他尽快逃走；朱仝也在抓捕过程中有意放走了晁盖；第二十九回中，武松为施恩报仇，醉打蒋门神。这些行为尽显好汉们的江湖义气。</p><p class="ans-line">（2）同样是面对唱小曲的女子，鲁达、李逵却展现出截然不同的性格。鲁达虽然鲁莽，但他侠肝义胆，听闻金氏父女的悲惨遭遇，他顿生愤怒，要去打死郑屠。同时，他还是一个粗中有细、勇而有谋的人，他会细心地给金氏父女盘缠，还会在让金氏父女离开之后再找郑屠报仇，给他们更多的逃跑时间，颇具智慧。（3分）李逵则是一个头脑简单的蛮汉，性情急躁，为人莽撞，只是因为女子打断了他炫耀豪杰事务，他便将指头戳在女子的额头上，导致女子昏倒，甚至在女子醒过来之后，李逵也觉得没什么大不了，丝毫没有关切之情，可见他缺乏思考，做事不计后果。（3分）</p><p class="ans-line">（3）【甲】是武松结识宋江后，两人离开孔家庄，宋江邀武松同去清风寨找花荣，武松不肯去时说的话，这时的武松对朝廷并未死心，还想着以后过好日子。【乙】是宋江在菊花会上，借酒作词，首提招安之事时武松的反应，此时的武松已对官府失去幻想，展现出富有反抗精神、刚毅率直的一面。【丙】是宋江率梁山弟兄征讨方腊回来后武松说的话，这时候的武松已经成了一个不爱钱财、不恋权贵、看破红尘的人。</p><p class="ans-line">（4）李逵从骨子里就是不愿意接受招安的，当宋江在菊花会上首提招安之事时，李逵就大闹菊花会。宋江率梁山弟兄征讨方腊回来不久，即被奸臣暗算，宋江饮毒酒后明白中计，担心李逵知道此事后会再度啸聚梁山好汉起兵造反，毁了他的名声，于是让李逵喝下毒酒。（3分）宋江的选择体现了他对朝廷的愚忠，他始终在儒家伦理价值体系和江湖价值体系里挣扎，希望取得统一，而最终未能如愿，落得个两边都不讨好的结局。（2分）</p><p class="ans-line">（5）武松武艺高强，景阳冈打虎、举起天王堂前石墩、醉打蒋门神，尽显其<span class="hl-quote">“超人”</span>性。打虎后，他当上了阳谷县步兵都头，一心想为统治阶级效力；后来他更是被张都监的小恩小惠所惑，落入圈套，差点丧命。这些都体现了武松<span class="hl-quote">“凡人”</span>的一面。（3分）血的教训使武松逐渐认清现实，反抗也越来越激烈。最终他走上反抗之路，成为坚决反对招安的英雄之一。（2分）</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+    <div class="book-page" id="page-zhaohua" data-book="zhaohua" style="display:none;
+         --bc:#e07b39;--bc2:#f0a868;--bg1:#fdebd8;--bg2:#fdf3e6">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-zhaohua" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="30" ry="6" fill="#d99a55" opacity="0.45"/>
+ <path d="M60 12 C30 30 24 70 60 96 C96 70 90 30 60 12 Z" fill="#f0a868" stroke="#c97a2e" stroke-width="3"/>
+ <path d="M60 24 L60 90 M60 44 L40 32 M60 44 L80 32 M60 62 L38 54 M60 62 L82 54" stroke="#c97a2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <circle cx="48" cy="54" r="5.5" fill="#5a3a18"/><circle cx="72" cy="54" r="5.5" fill="#5a3a18"/>
+ <circle cx="49.6" cy="51.6" r="1.8" fill="#fff"/><circle cx="73.6" cy="51.6" r="1.8" fill="#fff"/>
+ <ellipse cx="40" cy="64" rx="5" ry="3.2" fill="#e8884a"/>
+ <ellipse cx="80" cy="64" rx="5" ry="3.2" fill="#e8884a"/>
+ <path d="M52 68 q8 7 16 0" stroke="#5a3a18" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg></div>
+        <div class="bc-emoji-row">🍂</div>
+        <h1 class="bc-title">《朝花夕拾》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">暖橙·落叶童年</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>9</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>1</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-zhaohua">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 鲁迅家的猫为什么总挨骂？因为它吃了隐鼠，还不写检讨。</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#zhaohua-q1">1</a><a class="qnav-item" href="#zhaohua-q2">2</a><a class="qnav-item" href="#zhaohua-q3">3</a><a class="qnav-item" href="#zhaohua-q4">4</a><a class="qnav-item" href="#zhaohua-q5">5</a><a class="qnav-item" href="#zhaohua-q6">6</a><a class="qnav-item" href="#zhaohua-q7">7</a><a class="qnav-item" href="#zhaohua-q8">8</a><a class="qnav-item key" href="#zhaohua-q9">9</a></div>
+
+      
+        <section class="q-section" id="zhaohua-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《朝花夕拾》</span>识记填空（一）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《朝花夕拾》</span>是鲁迅在1926年所作的回忆性散文集，共10篇，最初在<span class="hl-book">《莽原》</span>杂志发表时总题目为<span class="hl-book">《旧事重提》</span>。鲁迅原名周树人，是我国伟大的文学家、思想家、革命家。书中刻画的深受封建思想毒害的妇女形象是衍太太。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="zhaohua-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《朝花夕拾》</span>识记填空（二）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">借动物<span class="hl-term">比喻</span>人、讽刺反动文人的文章是<span class="hl-book">《狗·猫·鼠》</span>；斥责封建孝道、教训后人的文章是<span class="hl-book">《二十四孝图》</span>；表现封建教育压制儿童天性的文章是<span class="hl-book">《从百草园到三味书屋》</span>和<span class="hl-book">《五猖会》</span>；借鬼嘲弄正人君子的文章是<span class="hl-book">《无常》</span>；揭露名医草菅人命的文章是<span class="hl-book">《父亲的病》</span>；展现离乡求学寻救国救民真理的文章是<span class="hl-book">《琐记》</span>和<span class="hl-book">《藤野先生》</span>。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="zhaohua-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《狗·猫·鼠》</span>要点</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《狗·猫·鼠》</span>针对<span class="hl-quote">“正人君子”</span>的攻击发出。猫的四罪：第一，猫捉到猎物总尽情玩弄够了才吃；第二，与狮虎同族却天生媚态；第三，交配时嗥叫令人心烦；第四，吃了<span class="hl-quote">“我”</span>小时候心爱的隐鼠。猫寓意尖锐讽刺生活中像猫一样的人，表达对弱小者的同情、对暴虐者的憎恨。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="zhaohua-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《二十四孝图》</span>要点</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《二十四孝图》</span>是讲中国古代二十四个孝子故事的书，目的是宣扬封建孝道。重点描写阅读<span class="hl-quote">“老莱娱亲”</span><span class="hl-quote">“郭巨埋儿”</span>两个故事所引起的强烈反感，揭露封建孝道的虚伪和残酷。作品对当时反对白话文、提倡复古的倾向予以尖锐抨击。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="zhaohua-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《父亲的病》</span>要点</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《父亲的病》</span>重点回忆作者儿时为父亲求医治病的情景，描述了几位<span class="hl-quote">“名医”</span>的行医态度、作风、开方等表现，揭示这些人巫医不分、故弄玄虚、勒索钱财、草菅人命的实质。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="zhaohua-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《阿长与〈山海经〉》</span>要点</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">长妈妈是鲁迅小时候的保姆。她说的<span class="hl-quote">“三脚的鸟”</span>指三足金乌。长妈妈给<span class="hl-quote">“我”</span>买<span class="hl-book">《山海经》</span>。文章回忆与长妈妈相处的情景，写她善良、朴实、迷信、唠叨，充满尊敬和感激，表达对劳动妇女真诚的怀念。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="zhaohua-q7">
+          <div class="q-head-bar">
+            <span class="page-badge">第 7 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">7</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《藤野先生》</span><span class="bookname">《范爱农》</span>要点</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《藤野先生》</span>记叙在仙台学医受日本学生歧视、侮辱的生活，<span class="hl-quote">“匿名信”</span>事件和<span class="hl-quote">“看电影（幻灯片）”</span>事件使作者产生弃医从文的想法。藤野先生严谨、正直、热诚、没有民族偏见。<span class="hl-book">《范爱农》</span>追述与范爱农交往片段，范爱农在辛亥革命前不满黑暗社会、追求革命，革命后又备受迫害，表现对正直爱国者的同情和悼念。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="zhaohua-q8">
+          <div class="q-head-bar">
+            <span class="page-badge">第 8 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">8</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《从百草园到三味书屋》</span><span class="bookname">《琐记》</span><span class="bookname">《无常》</span>要点</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《从百草园到三味书屋》</span>写百草园<span class="hl-quote">“乐”</span>与三味书屋读书的乏味，穿插<span class="hl-quote">“美女蛇”</span>传说。<span class="hl-book">《琐记》</span>回忆离开绍兴去南京求学，记述初次接触<span class="hl-quote">“进化论”</span>、如饥似渴阅读<span class="hl-book">《天演论》</span>。<span class="hl-book">《无常》</span>写迎神赛会上的<span class="hl-quote">“活无常”</span>，说明这<span class="hl-quote">“鬼而人，理而情”</span>的形象受民众喜爱，对打着<span class="hl-quote">“公理”</span><span class="hl-quote">“正义”</span>旗号的<span class="hl-quote">“正人君子”</span>予以讽刺。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="zhaohua-q9">
+          <div class="q-head-bar">
+            <span class="page-badge">第 9 题</span>
+            <span class="page-type">识记·综合</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="30" ry="6" fill="#d99a55" opacity="0.45"/>
+ <path d="M60 12 C30 30 24 70 60 96 C96 70 90 30 60 12 Z" fill="#f0a868" stroke="#c97a2e" stroke-width="3"/>
+ <path d="M60 24 L60 90 M60 44 L40 32 M60 44 L80 32 M60 62 L38 54 M60 62 L82 54" stroke="#c97a2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <circle cx="48" cy="54" r="5.5" fill="#5a3a18"/><circle cx="72" cy="54" r="5.5" fill="#5a3a18"/>
+ <circle cx="49.6" cy="51.6" r="1.8" fill="#fff"/><circle cx="73.6" cy="51.6" r="1.8" fill="#fff"/>
+ <ellipse cx="40" cy="64" rx="5" ry="3.2" fill="#e8884a"/>
+ <ellipse cx="80" cy="64" rx="5" ry="3.2" fill="#e8884a"/>
+ <path d="M52 68 q8 7 16 0" stroke="#5a3a18" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">9</span>
+              <span class="q-tag">识记·综合</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">主旨与艺术综合题</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">示例：<span class="hl-quote">“朝花”</span><span class="hl-term">象征</span>鲁迅记忆中纯真美好的往事，<span class="hl-quote">“带刺”</span><span class="hl-term">象征</span>对封建礼教、旧习俗的批判与反思。作品采用儿童与成人双重叙述视角：以儿童纯真目光追忆往昔，使文章真实富有童趣；以成人眼光评点人事，更具思想性、批判性。这种双重视角强化了情感表达，增强了批判力度。</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+    <div class="book-page" id="page-xiyou" data-book="xiyou" style="display:none;
+         --bc:#d4a017;--bc2:#e8c34a;--bg1:#fdf3cf;--bg2:#fef8e0">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-xiyou" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="30" ry="6" fill="#c79a1a" opacity="0.4"/>
+ <circle cx="26" cy="50" r="13" fill="#e8c34a" stroke="#a8800f" stroke-width="3"/>
+ <circle cx="94" cy="50" r="13" fill="#e8c34a" stroke="#a8800f" stroke-width="3"/>
+ <circle cx="26" cy="50" r="6" fill="#f6dd92"/><circle cx="94" cy="50" r="6" fill="#f6dd92"/>
+ <ellipse cx="60" cy="56" rx="36" ry="34" fill="#e8c34a" stroke="#a8800f" stroke-width="3"/>
+ <ellipse cx="60" cy="64" rx="24" ry="22" fill="#f6dd92"/>
+ <circle cx="50" cy="54" r="6" fill="#3a2a10"/><circle cx="70" cy="54" r="6" fill="#3a2a10"/>
+ <circle cx="51.8" cy="51.6" r="2" fill="#fff"/><circle cx="71.8" cy="51.6" r="2" fill="#fff"/>
+ <ellipse cx="60" cy="66" rx="5" ry="3.6" fill="#a8800f"/>
+ <path d="M50 74 q10 8 20 0" stroke="#a8800f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <path d="M44 22 q16 -14 32 0" stroke="#d4a017" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <ellipse cx="60" cy="19" rx="6" ry="4" fill="#ff5252" stroke="#a8800f" stroke-width="2"/>
+</svg></div>
+        <div class="bc-emoji-row">🐵</div>
+        <h1 class="bc-title">《西游记》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">金箍棒·齐天大圣</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>8</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>2</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-xiyou">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 孙悟空面试时被问“你最大的缺点是什么”，他说：“一个跟头十万八千里，所以我经常迟到——不，早到。”</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#xiyou-q1">1</a><a class="qnav-item" href="#xiyou-q2">2</a><a class="qnav-item" href="#xiyou-q3">3</a><a class="qnav-item" href="#xiyou-q4">4</a><a class="qnav-item" href="#xiyou-q5">5</a><a class="qnav-item" href="#xiyou-q6">6</a><a class="qnav-item key" href="#xiyou-q7">7</a><a class="qnav-item key" href="#xiyou-q8">8</a></div>
+
+      
+        <section class="q-section" id="xiyou-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《西游记》</span>识记填空（一）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《西游记》</span>是长篇章回体神话小说，是古典神话小说中成就最高、最受人喜爱的小说。它有历史真实的影子——唐贞观年间高僧玄奘西行（天竺）取经的事件。作者运用<span class="hl-term">浪漫主义</span>手法描绘了一个奇妙的神话世界，如花果山水帘洞洞天。中天竺所分的四大部洲分别是东胜神洲、西牛贺洲、南赡部洲、北俱芦洲。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="xiyou-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《西游记》</span>结构与情节</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《西游记》</span>全书共100回。第1至12回是全书的引子，其中第1至7回写孙悟空的出世和大闹天宫，第8至12回写唐僧来历、魏征斩龙、唐太宗入冥府，交代取经缘起。第13回至100回写取经，故事蕴含必须经历艰难才能最终获得成功的人生真谛。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="xiyou-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">孙悟空相关</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">孙悟空第一个师父是菩提祖师，学得七十二变、筋斗云等神通，又向龙宫索取如意金箍棒；定海神针。大闹天宫被如来佛压在五行山下，受苦五百年，后经观音菩萨规劝皈依佛门，唐僧取名行者。取经成功被封为斗战胜佛。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="xiyou-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">猪八戒相关</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">猪八戒原名猪悟能，原为管理天河水兵的天蓬元帅，因调戏嫦娥被贬下凡，误投猪胎成猪头人身。占云栈洞为妖，后在高老庄抢占民女。兵器是九齿钉钯，受封净坛使者。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="xiyou-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">沙僧、白龙马、紧箍</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">沙僧也叫沙悟净，原为天宫卷帘大将，因蟠桃会打碎玻璃盏被贬下界，在流沙河受苦，被封金身罗汉。白龙马原是西海龙王三太子小白龙，因纵火烧明珠被罚，化白马驮唐僧取经，得正果封八部天龙。如来三个箍：紧箍给孙悟空，禁箍给红孩儿，金箍给熊罴怪。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="xiyou-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">人物关系与情节</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">红孩儿母亲是罗刹女（铁扇公主），父亲是牛魔王。孙悟空与牛魔王曾结义为兄弟，故称红孩儿<span class="hl-quote">“侄儿”</span>。师徒第八十一难是唐僧师徒被老鼋翻落河中、弄湿经卷。师徒关系变化：五行山获救、师徒结缘→悟空杀盗贼、师徒生嫌隙→三打白骨精、师徒关系破裂→真假美猴王、关系再次破裂→师徒关系融洽。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="xiyou-q7">
+          <div class="q-head-bar">
+            <span class="page-badge">第 7 题</span>
+            <span class="page-type">阅读·人物形象</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="30" ry="6" fill="#c79a1a" opacity="0.4"/>
+ <circle cx="26" cy="50" r="13" fill="#e8c34a" stroke="#a8800f" stroke-width="3"/>
+ <circle cx="94" cy="50" r="13" fill="#e8c34a" stroke="#a8800f" stroke-width="3"/>
+ <circle cx="26" cy="50" r="6" fill="#f6dd92"/><circle cx="94" cy="50" r="6" fill="#f6dd92"/>
+ <ellipse cx="60" cy="56" rx="36" ry="34" fill="#e8c34a" stroke="#a8800f" stroke-width="3"/>
+ <ellipse cx="60" cy="64" rx="24" ry="22" fill="#f6dd92"/>
+ <circle cx="50" cy="54" r="6" fill="#3a2a10"/><circle cx="70" cy="54" r="6" fill="#3a2a10"/>
+ <circle cx="51.8" cy="51.6" r="2" fill="#fff"/><circle cx="71.8" cy="51.6" r="2" fill="#fff"/>
+ <ellipse cx="60" cy="66" rx="5" ry="3.6" fill="#a8800f"/>
+ <path d="M50 74 q10 8 20 0" stroke="#a8800f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <path d="M44 22 q16 -14 32 0" stroke="#d4a017" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <ellipse cx="60" cy="19" rx="6" ry="4" fill="#ff5252" stroke="#a8800f" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">7</span>
+              <span class="q-tag">阅读·人物形象</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">师徒四人形象与三教合一</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">佛、道两教神仙共事维护天庭。小说儒、释、道文化杂糅，彰显宗教多元化特点。唐僧虔诚、迂腐、慈悲、有时是非不分；孙悟空神通广大、嫉恶如仇、敢于斗争；猪八戒贪吃好色、自私偷懒，但也淳朴憨厚、不乏聪明，是悟空得力助手；沙僧任劳任怨、忠心耿耿、调解矛盾。师徒四人构成<span class="hl-quote">“一支非常理想的团队”</span>。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="xiyou-q8">
+          <div class="q-head-bar">
+            <span class="page-badge">第 8 题</span>
+            <span class="page-type">专题·三调芭蕉扇</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="30" ry="6" fill="#c79a1a" opacity="0.4"/>
+ <circle cx="26" cy="50" r="13" fill="#e8c34a" stroke="#a8800f" stroke-width="3"/>
+ <circle cx="94" cy="50" r="13" fill="#e8c34a" stroke="#a8800f" stroke-width="3"/>
+ <circle cx="26" cy="50" r="6" fill="#f6dd92"/><circle cx="94" cy="50" r="6" fill="#f6dd92"/>
+ <ellipse cx="60" cy="56" rx="36" ry="34" fill="#e8c34a" stroke="#a8800f" stroke-width="3"/>
+ <ellipse cx="60" cy="64" rx="24" ry="22" fill="#f6dd92"/>
+ <circle cx="50" cy="54" r="6" fill="#3a2a10"/><circle cx="70" cy="54" r="6" fill="#3a2a10"/>
+ <circle cx="51.8" cy="51.6" r="2" fill="#fff"/><circle cx="71.8" cy="51.6" r="2" fill="#fff"/>
+ <ellipse cx="60" cy="66" rx="5" ry="3.6" fill="#a8800f"/>
+ <path d="M50 74 q10 8 20 0" stroke="#a8800f" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <path d="M44 22 q16 -14 32 0" stroke="#d4a017" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <ellipse cx="60" cy="19" rx="6" ry="4" fill="#ff5252" stroke="#a8800f" stroke-width="2"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">8</span>
+              <span class="q-tag">专题·三调芭蕉扇</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">三调芭蕉扇的好处</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">使故事情节跌宕起伏，曲折吸引人，又不显得重复累赘。三次调扇手段各不相同，骗与被骗叠出，富有层次和变化。情节循环往复，给读者新鲜感，把孙悟空聪明机智、不屈不挠以及容易骄傲冲昏头脑的特点展现得淋漓尽致。</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+    <div class="book-page" id="page-luotuo" data-book="luotuo" style="display:none;
+         --bc:#8d6e4a;--bc2:#b89b73;--bg1:#ede3d4;--bg2:#f5efe3">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-luotuo" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="62" cy="100" rx="34" ry="6" fill="#9c7d52" opacity="0.4"/>
+ <path d="M30 88 Q26 60 40 52 Q48 30 64 34 Q72 20 84 30 Q90 42 80 50 Q96 56 92 84" fill="#c9a772" stroke="#8d6e4a" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M48 52 Q56 40 66 50 M70 48 Q78 38 86 48" fill="none" stroke="#8d6e4a" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="82" cy="34" rx="13" ry="12" fill="#d4b585" stroke="#8d6e4a" stroke-width="3"/>
+ <path d="M76 24 Q74 16 80 18 M88 24 Q90 16 84 18" stroke="#8d6e4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="79" cy="33" r="3.6" fill="#3a2a10"/><circle cx="80" cy="32" r="1.2" fill="#fff"/>
+ <ellipse cx="86" cy="40" rx="3.4" ry="2.4" fill="#8d6e4a"/>
+ <path d="M36 88 L36 100 M52 90 L52 100 M72 90 L72 100 M88 88 L88 100" stroke="#8d6e4a" stroke-width="5" stroke-linecap="round"/>
+</svg></div>
+        <div class="bc-emoji-row">🐫</div>
+        <h1 class="bc-title">《骆驼祥子》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">驼黄·老北京</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>8</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>2</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-luotuo">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 祥子买车攻略：三起三落，建议直接看二手车——心碎程度减半。</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#luotuo-q1">1</a><a class="qnav-item" href="#luotuo-q2">2</a><a class="qnav-item" href="#luotuo-q3">3</a><a class="qnav-item" href="#luotuo-q4">4</a><a class="qnav-item" href="#luotuo-q5">5</a><a class="qnav-item" href="#luotuo-q6">6</a><a class="qnav-item key" href="#luotuo-q7">7</a><a class="qnav-item key" href="#luotuo-q8">8</a></div>
+
+      
+        <section class="q-section" id="luotuo-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《骆驼祥子》</span>识记填空（一）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《骆驼祥子》</span>是现代作家老舍的代表作，也是他自己最喜欢的作品。小说描写了一个普通人力车夫的一生，反映了作者对底层劳动人民生存状况的关注和同情。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="luotuo-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《骆驼祥子》</span>主题与人物结局</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《骆驼祥子》</span>以20世纪20年代末期的北京市民生活为背景，以人力车夫祥子的坎坷悲惨生活遭遇为主要内容。祥子来自农村，老实、健壮、坚忍，最大的梦想是拥有一辆自己的洋车，自食其力。但社会条件下希望一次次破灭，最终堕落成麻木、潦倒、狡猾、自暴自弃的行尸走肉。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="luotuo-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">线索与结构</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《骆驼祥子》</span>以祥子买车（或祥子与车）为基本线索，以祥子三起三落的人生经历为主要内容，结构周密，情节安排曲折有致、丝丝入扣。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="luotuo-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">祥子与两位女性</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">祥子是一个坚忍、沉默、内心要强的上等车夫，为争取生存权利奋斗挣扎，最终走上自我毁灭的道路。与祥子相关的两位女性是虎妞和小福子。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="luotuo-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">三家拉包月</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">祥子在北平城拉车的时候，前后在不同人家拉包月：第一家是杨先生家，受气干四天就走了；第二家是曹先生家，曹先生人很和善；虎妞死后，祥子又去夏先生家拉包月。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="luotuo-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">祥子的车与堕落</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">祥子拥有一辆属于自己的车后，敲诈祥子买车钱的是孙侦探。祥子最终变成麻木、潦倒、狡猾自私、自暴自弃的行尸走肉。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="luotuo-q7">
+          <div class="q-head-bar">
+            <span class="page-badge">第 7 题</span>
+            <span class="page-type">阅读·人物命运</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="62" cy="100" rx="34" ry="6" fill="#9c7d52" opacity="0.4"/>
+ <path d="M30 88 Q26 60 40 52 Q48 30 64 34 Q72 20 84 30 Q90 42 80 50 Q96 56 92 84" fill="#c9a772" stroke="#8d6e4a" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M48 52 Q56 40 66 50 M70 48 Q78 38 86 48" fill="none" stroke="#8d6e4a" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="82" cy="34" rx="13" ry="12" fill="#d4b585" stroke="#8d6e4a" stroke-width="3"/>
+ <path d="M76 24 Q74 16 80 18 M88 24 Q90 16 84 18" stroke="#8d6e4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="79" cy="33" r="3.6" fill="#3a2a10"/><circle cx="80" cy="32" r="1.2" fill="#fff"/>
+ <ellipse cx="86" cy="40" rx="3.4" ry="2.4" fill="#8d6e4a"/>
+ <path d="M36 88 L36 100 M52 90 L52 100 M72 90 L72 100 M88 88 L88 100" stroke="#8d6e4a" stroke-width="5" stroke-linecap="round"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">7</span>
+              <span class="q-tag">阅读·人物命运</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">祥子悲剧命运成因</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">祥子辛苦积攒的钱被孙侦探敲诈去，第二次希望破灭；虎妞以低价给祥子买了邻居二强子的车，祥子又有车了。黑暗的社会是造成祥子悲剧命运的主要原因——军阀的乱兵、政府的侦探、车行的老板等无论怎样努力都不能保住，他不可能凭一个人的力量与社会抗争，只能成为病态社会的牺牲品。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="luotuo-q8">
+          <div class="q-head-bar">
+            <span class="page-badge">第 8 题</span>
+            <span class="page-type">专题·语言特色</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="62" cy="100" rx="34" ry="6" fill="#9c7d52" opacity="0.4"/>
+ <path d="M30 88 Q26 60 40 52 Q48 30 64 34 Q72 20 84 30 Q90 42 80 50 Q96 56 92 84" fill="#c9a772" stroke="#8d6e4a" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M48 52 Q56 40 66 50 M70 48 Q78 38 86 48" fill="none" stroke="#8d6e4a" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="82" cy="34" rx="13" ry="12" fill="#d4b585" stroke="#8d6e4a" stroke-width="3"/>
+ <path d="M76 24 Q74 16 80 18 M88 24 Q90 16 84 18" stroke="#8d6e4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <circle cx="79" cy="33" r="3.6" fill="#3a2a10"/><circle cx="80" cy="32" r="1.2" fill="#fff"/>
+ <ellipse cx="86" cy="40" rx="3.4" ry="2.4" fill="#8d6e4a"/>
+ <path d="M36 88 L36 100 M52 90 L52 100 M72 90 L72 100 M88 88 L88 100" stroke="#8d6e4a" stroke-width="5" stroke-linecap="round"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">8</span>
+              <span class="q-tag">专题·语言特色</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">老北京京味儿语言</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">小说语言干脆利落、生动鲜明，是典型的北京方言，使用独特的北京方言词汇如<span class="hl-quote">“秃尾巴鹰”</span><span class="hl-quote">“海里摸锅”</span>等，体现北京人独特的语言习惯，散发着浓厚的<span class="hl-quote">“京味儿”</span>，通俗易懂，给人新鲜、活泼、恰当的感受。</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+    <div class="book-page" id="page-gangtie" data-book="gangtie" style="display:none;
+         --bc:#c0392b;--bc2:#e05d4d;--bg1:#f3d6d2;--bg2:#f9e6e3">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-gangtie" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="28" ry="6" fill="#9c2820" opacity="0.4"/>
+ <g transform="translate(60,52)">
+  <g fill="#c0392b" stroke="#7d211a" stroke-width="2.5">
+   <circle r="36"/>
+   <g><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(0)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(45)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(90)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(135)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(180)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(225)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(270)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(315)"/></g>
+  </g>
+  <circle r="22" fill="#e8635a"/>
+  <circle cx="-8" cy="-4" r="5" fill="#3a1410"/><circle cx="8" cy="-4" r="5" fill="#3a1410"/>
+  <circle cx="-6.4" cy="-6" r="1.7" fill="#fff"/><circle cx="9.6" cy="-6" r="1.7" fill="#fff"/>
+  <path d="M-9 8 q9 8 18 0" stroke="#3a1410" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M-2 -38 L0 -46 L2 -38 L9 -41 L5 -34 Z" fill="#ffd54f"/>
+ </g>
+</svg></div>
+        <div class="bc-emoji-row">⚙️</div>
+        <h1 class="bc-title">《钢铁是怎样炼成的》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">钢铁红·革命激情</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>7</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>4</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-gangtie">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 保尔的人生格言是“钢铁意志”，所以他从不说“我裂开了”，只说“我淬火了”。</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#gangtie-q1">1</a><a class="qnav-item" href="#gangtie-q2">2</a><a class="qnav-item" href="#gangtie-q3">3</a><a class="qnav-item key" href="#gangtie-q4">4</a><a class="qnav-item key" href="#gangtie-q5">5</a><a class="qnav-item key" href="#gangtie-q6">6</a><a class="qnav-item key" href="#gangtie-q7">7</a></div>
+
+      
+        <section class="q-section" id="gangtie-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《钢铁是怎样炼成的》</span>识记填空（一）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《钢铁是怎样炼成的》</span>作者是前苏联作家奥斯特洛夫斯基。小说以保尔的生活经历为线索，描绘了从第一次世界大战起、经十月革命、国内战争到经济恢复时期苏联广阔的社会画面，被誉为<span class="hl-quote">“青年一代的生活教科书”</span>。保尔一生中有三位重要女性：初恋情人冬妮娅、在铁路总工厂共青团书记中认识的丽达，以及妻子达雅。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="gangtie-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">塑造形象与艺术成就</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">小说成功塑造了保尔·柯察金这一无产阶级英雄形象，在他身上凝聚着那个时代最美好的精神品质——为理想而献身的精神、钢铁般的意志和顽强奋斗的高贵品质。小说刻画人物以叙事和描写为主，同时穿插内心独白、书信、日记、格言警句等。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="gangtie-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">重要情节</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">保尔救出朱赫来后，被律师列辛斯基的儿子维克多出卖，被彼得留拉匪徒关押起来。红军攻下小城谢佩托夫卡，保尔少年时的好朋友谢廖沙参军了，后来当了共青团区委书记。选文中<span class="hl-quote">“我”</span>指的是保尔·柯察金，决心从伤病中解脱出来，重新开始规划新的生活。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="gangtie-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">识记·情节线索</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="28" ry="6" fill="#9c2820" opacity="0.4"/>
+ <g transform="translate(60,52)">
+  <g fill="#c0392b" stroke="#7d211a" stroke-width="2.5">
+   <circle r="36"/>
+   <g><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(0)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(45)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(90)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(135)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(180)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(225)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(270)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(315)"/></g>
+  </g>
+  <circle r="22" fill="#e8635a"/>
+  <circle cx="-8" cy="-4" r="5" fill="#3a1410"/><circle cx="8" cy="-4" r="5" fill="#3a1410"/>
+  <circle cx="-6.4" cy="-6" r="1.7" fill="#fff"/><circle cx="9.6" cy="-6" r="1.7" fill="#fff"/>
+  <path d="M-9 8 q9 8 18 0" stroke="#3a1410" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M-2 -38 L0 -46 L2 -38 L9 -41 L5 -34 Z" fill="#ffd54f"/>
+ </g>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">识记·情节线索</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">小说情节线索</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《钢铁是怎样炼成的》</span>情节线索：①少年保尔的生活与反抗；②战士保尔在战场上奋勇杀敌；③建设者保尔的忘我工作；④与疾病顽强斗争中的保尔。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="gangtie-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">阅读·人物精神</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="28" ry="6" fill="#9c2820" opacity="0.4"/>
+ <g transform="translate(60,52)">
+  <g fill="#c0392b" stroke="#7d211a" stroke-width="2.5">
+   <circle r="36"/>
+   <g><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(0)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(45)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(90)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(135)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(180)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(225)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(270)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(315)"/></g>
+  </g>
+  <circle r="22" fill="#e8635a"/>
+  <circle cx="-8" cy="-4" r="5" fill="#3a1410"/><circle cx="8" cy="-4" r="5" fill="#3a1410"/>
+  <circle cx="-6.4" cy="-6" r="1.7" fill="#fff"/><circle cx="9.6" cy="-6" r="1.7" fill="#fff"/>
+  <path d="M-9 8 q9 8 18 0" stroke="#3a1410" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M-2 -38 L0 -46 L2 -38 L9 -41 L5 -34 Z" fill="#ffd54f"/>
+ </g>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">阅读·人物精神</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">保尔的精神品质</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">保尔因双腿瘫痪、双目失明不能参加工作，曾产生自杀的念头，但很快振作起来，决定通过文学参加战斗，最终完成小说<span class="hl-book">《暴风雨所诞生的》</span>。保尔终于拿到新的武器，重新回到战斗的行列，成长为一名具有钢铁意志的无产阶级战士。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="gangtie-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">阅读·人物关系</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="28" ry="6" fill="#9c2820" opacity="0.4"/>
+ <g transform="translate(60,52)">
+  <g fill="#c0392b" stroke="#7d211a" stroke-width="2.5">
+   <circle r="36"/>
+   <g><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(0)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(45)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(90)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(135)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(180)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(225)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(270)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(315)"/></g>
+  </g>
+  <circle r="22" fill="#e8635a"/>
+  <circle cx="-8" cy="-4" r="5" fill="#3a1410"/><circle cx="8" cy="-4" r="5" fill="#3a1410"/>
+  <circle cx="-6.4" cy="-6" r="1.7" fill="#fff"/><circle cx="9.6" cy="-6" r="1.7" fill="#fff"/>
+  <path d="M-9 8 q9 8 18 0" stroke="#3a1410" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M-2 -38 L0 -46 L2 -38 L9 -41 L5 -34 Z" fill="#ffd54f"/>
+ </g>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">阅读·人物关系</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">朱赫来、丽达对保尔的影响</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">朱赫来教保尔英国式拳击，培养保尔朴素的革命热情，是保尔的精神导师，每当保尔遇到问题便会及时出现，为保尔排忧解难，指明前进的方向。丽达与保尔相爱，热爱共产主义，与保尔志同道合，配合默契；帮助保尔提升理论水平。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="gangtie-q7">
+          <div class="q-head-bar">
+            <span class="page-badge">第 7 题</span>
+            <span class="page-type">专题·钢铁意志</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="28" ry="6" fill="#9c2820" opacity="0.4"/>
+ <g transform="translate(60,52)">
+  <g fill="#c0392b" stroke="#7d211a" stroke-width="2.5">
+   <circle r="36"/>
+   <g><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(0)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(45)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(90)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(135)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(180)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(225)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(270)"/><rect x="-6" y="-46" width="12" height="14" rx="2" transform="rotate(315)"/></g>
+  </g>
+  <circle r="22" fill="#e8635a"/>
+  <circle cx="-8" cy="-4" r="5" fill="#3a1410"/><circle cx="8" cy="-4" r="5" fill="#3a1410"/>
+  <circle cx="-6.4" cy="-6" r="1.7" fill="#fff"/><circle cx="9.6" cy="-6" r="1.7" fill="#fff"/>
+  <path d="M-9 8 q9 8 18 0" stroke="#3a1410" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M-2 -38 L0 -46 L2 -38 L9 -41 L5 -34 Z" fill="#ffd54f"/>
+ </g>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">7</span>
+              <span class="q-tag">专题·钢铁意志</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">“钢铁”的象征意义</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">保尔一生中四次战胜死亡回到人间，每次病愈后都回到工作岗位，在全身瘫痪、双目失明的情况下凭借文学创作继续战斗。保尔传递的精神是青年身上应有的积极进取、顽强勇敢、热爱生活、永不退缩——保尔虽然不在了，但他的精神永存。</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+    <div class="book-page" id="page-hongxing" data-book="hongxing" style="display:none;
+         --bc:#b71c1c;--bc2:#d84a4a;--bg1:#f0cccc;--bg2:#f8e0e0">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-hongxing" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="28" ry="6" fill="#8a1414" opacity="0.4"/>
+ <g transform="translate(60,52)">
+  <path d="M0,-42 L11,-13 L42,-13 L17,7 L26,38 L0,19 L-26,38 L-17,7 L-42,-13 L-11,-13 Z"
+        fill="#d84a4a" stroke="#8a1414" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="-8" cy="0" r="5" fill="#3a0c0c"/><circle cx="8" cy="0" r="5" fill="#3a0c0c"/>
+  <circle cx="-6.4" cy="-2" r="1.7" fill="#fff"/><circle cx="9.6" cy="-2" r="1.7" fill="#fff"/>
+  <ellipse cx="-16" cy="8" rx="4.5" ry="3" fill="#ff8a8a"/>
+  <ellipse cx="16" cy="8" rx="4.5" ry="3" fill="#ff8a8a"/>
+  <path d="M-8 12 q8 7 16 0" stroke="#3a0c0c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ </g>
+</svg></div>
+        <div class="bc-emoji-row">⭐</div>
+        <h1 class="bc-title">《红星照耀中国》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">红星·长征精神</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>6</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>2</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-hongxing">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 斯诺采访红军最大的发现：原来“红小鬼”不是骂人，是夸人。</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#hongxing-q1">1</a><a class="qnav-item" href="#hongxing-q2">2</a><a class="qnav-item" href="#hongxing-q3">3</a><a class="qnav-item" href="#hongxing-q4">4</a><a class="qnav-item key" href="#hongxing-q5">5</a><a class="qnav-item key" href="#hongxing-q6">6</a></div>
+
+      
+        <section class="q-section" id="hongxing-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《红星照耀中国》</span>识记填空（一）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《红星照耀中国》</span>的体裁是<span class="hl-term">报告文学</span>，斯诺西行的出发点是北京，第一个目的地是西安。1937年苏维埃活动的地区是中国黄河河套地区——陕西北部、甘肃东北部和宁夏东南部。当时西安两大军阀是西北军杨虎城和东北军张学良，陕西省主席是邵力子。周恩来毕业于南开中学，创立共产党支部，回国后曾担任黄埔军校政治部副主任。苏维埃政府对农民最有意义的四项举措是重新分配土地、取消高利贷、取消苛捐杂税、消灭特权阶级。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="hongxing-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">红军根据地与人物</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">红四方面军1933年在四川建立根据地，由徐向前、张国焘领导。陕西革命根据地建立者是刘志丹。红军工业重镇是吴起镇，主管财政的是林伯渠，主管教育的是徐特立。红军军官平均年龄24岁，整体平均年龄19岁。蒋介石把彭德怀称为<span class="hl-quote">“文明的一大害”</span>，凡击毙或者捉拿者赏洋十万。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="hongxing-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">斯诺采访的人物</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">埃德加·斯诺采访了共产党领袖和红军将领毛泽东、周恩来、彭德怀、徐海东等，还深入红军内部、广大百姓中，展现<span class="hl-quote">“红色中国”</span>的人物群像。<span class="hl-quote">“红小鬼”</span>让他看到中国少年身上的尊严感。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="hongxing-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">周恩来与人物特点</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">周恩来出身大官僚家庭，却毅然投身火热的革命，建立坚定的共产主义信仰，领导武装起义。毛泽东童年曾跟父亲<span class="hl-quote">“斗争”</span>，退学后到立宾图书馆自修学习，有强烈的自律意识和求知欲。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="hongxing-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">阅读·人物精神</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="28" ry="6" fill="#8a1414" opacity="0.4"/>
+ <g transform="translate(60,52)">
+  <path d="M0,-42 L11,-13 L42,-13 L17,7 L26,38 L0,19 L-26,38 L-17,7 L-42,-13 L-11,-13 Z"
+        fill="#d84a4a" stroke="#8a1414" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="-8" cy="0" r="5" fill="#3a0c0c"/><circle cx="8" cy="0" r="5" fill="#3a0c0c"/>
+  <circle cx="-6.4" cy="-2" r="1.7" fill="#fff"/><circle cx="9.6" cy="-2" r="1.7" fill="#fff"/>
+  <ellipse cx="-16" cy="8" rx="4.5" ry="3" fill="#ff8a8a"/>
+  <ellipse cx="16" cy="8" rx="4.5" ry="3" fill="#ff8a8a"/>
+  <path d="M-8 12 q8 7 16 0" stroke="#3a0c0c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ </g>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">阅读·人物精神</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">长征精神与红军作风</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">红军在五次反<span class="hl-quote">“围剿”</span>中均面临数倍于己的敌军。红军长征翻越数座大雪山，渡过几十条河流，穿过遍布沼泽的草地，徒步二万五千里，面对危险前仆后继、一往无前，最终突破敌军包围。这种坚不可摧的理想信念、英勇顽强的战斗作风，是革命胜利的重要保障。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="hongxing-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">专题·真实性</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="28" ry="6" fill="#8a1414" opacity="0.4"/>
+ <g transform="translate(60,52)">
+  <path d="M0,-42 L11,-13 L42,-13 L17,7 L26,38 L0,19 L-26,38 L-17,7 L-42,-13 L-11,-13 Z"
+        fill="#d84a4a" stroke="#8a1414" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="-8" cy="0" r="5" fill="#3a0c0c"/><circle cx="8" cy="0" r="5" fill="#3a0c0c"/>
+  <circle cx="-6.4" cy="-2" r="1.7" fill="#fff"/><circle cx="9.6" cy="-2" r="1.7" fill="#fff"/>
+  <ellipse cx="-16" cy="8" rx="4.5" ry="3" fill="#ff8a8a"/>
+  <ellipse cx="16" cy="8" rx="4.5" ry="3" fill="#ff8a8a"/>
+  <path d="M-8 12 q8 7 16 0" stroke="#3a0c0c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ </g>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">专题·真实性</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">报告文学的真实性</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">作品传记力求真实准确，凡是文中涉及的时间、地点、人物、事件等都必须是准确的；选择的事例要典型，能突出人物的个性特点，表现人物的思想情感与精神品质；记述人物的外貌、言行要精当，能凸现个性的<span class="hl-term">细节描写</span>。这些都体现<span class="hl-term">报告文学</span><span class="hl-quote">“用事实说话”</span>的特点。</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+    <div class="book-page" id="page-hongyan" data-book="hongyan" style="display:none;
+         --bc:#7b241c;--bc2:#a8463c;--bg1:#e6cdc9;--bg2:#f0dfdb">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-hongyan" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="26" ry="6" fill="#6a1410" opacity="0.4"/>
+ <path d="M60 14 C40 36 36 52 44 70 C30 64 34 84 48 94 C40 84 50 78 56 84
+          C58 70 64 74 66 86 C72 78 80 84 74 94 C90 82 92 62 78 56
+          C86 44 78 30 60 14 Z" fill="#d84a3c" stroke="#7b241c" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M60 44 C52 56 52 68 60 80 C68 68 68 56 60 44 Z" fill="#ffb74d"/>
+ <circle cx="53" cy="64" r="4.5" fill="#3a0c08"/><circle cx="67" cy="64" r="4.5" fill="#3a0c08"/>
+ <circle cx="54.4" cy="62.4" r="1.5" fill="#fff"/><circle cx="68.4" cy="62.4" r="1.5" fill="#fff"/>
+ <path d="M54 73 q6 5 12 0" stroke="#3a0c08" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg></div>
+        <div class="bc-emoji-row">🔥</div>
+        <h1 class="bc-title">《红岩》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">岩红·烈火青春</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>6</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>1</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-hongyan">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 江姐绣红旗时同学问她累不累，她说：“竹签子是竹做的，红旗是手绣的——都不是钢做的，但我的意志是。”</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#hongyan-q1">1</a><a class="qnav-item" href="#hongyan-q2">2</a><a class="qnav-item" href="#hongyan-q3">3</a><a class="qnav-item" href="#hongyan-q4">4</a><a class="qnav-item" href="#hongyan-q5">5</a><a class="qnav-item key" href="#hongyan-q6">6</a></div>
+
+      
+        <section class="q-section" id="hongyan-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《红岩》</span>识记填空（一）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《红岩》</span>的作者罗广斌、杨益言都是重庆<span class="hl-quote">“中美合作所”</span>集中营的幸存者，他们亲身经历了黎明前血与火的考验，目睹许多革命烈士为革命牺牲的壮烈场面，根据这些经历写出了革命回忆录<span class="hl-book">《在烈火中永生》</span>，随后创作了长篇小说<span class="hl-book">《红岩》</span>。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="hongyan-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">中美合作所</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《红岩》</span>中，国民党反动派囚禁共产党员和进步人士的<span class="hl-quote">“中美合作所”</span>集中营，主要包括两个地方，一个是白公馆，另一个是渣滓洞。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="hongyan-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">狱中斗争与人物</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">狱中斗争是<span class="hl-book">《红岩》</span>一书的主要部分，突出表现了江姐、许云峰两位人物的斗争活动，真实地表现了共产党人英勇无畏的精神，揭露了敌人的残暴。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="hongyan-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">英雄群像</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《红岩》</span>是一部用烈士鲜血写成的英雄史诗，作者以昂扬的激情和壮美的色彩塑造了众多革命人物和革命战士的英雄群像：面对毒刑，江姐傲然宣告<span class="hl-quote">“毒刑拷打是太小的考验，竹签子是竹做的，共产党员的意志是钢铁”</span>；成岗面对徐鹏飞的利诱愤然写下<span class="hl-book">《我的<span class="hl-quote">“自白书”</span>》</span>；华子良用装疯成傻、装扮成疯子的办法麻痹看守的特务，为越狱计划做出贡献。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="hongyan-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">双枪老太婆</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《红岩》</span>以描写重庆解放前夕残酷的地下斗争、特别是狱中斗争为主要内容的长篇小说，歌颂了革命者在酷刑考验下的坚贞，塑造了许云峰、江姐等令人难忘的革命英雄形象。小说还成功塑造了一个善使双枪的传奇老太太形象，人称<span class="hl-quote">“双枪老太婆”</span>。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="hongyan-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">阅读·红岩精神</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="26" ry="6" fill="#6a1410" opacity="0.4"/>
+ <path d="M60 14 C40 36 36 52 44 70 C30 64 34 84 48 94 C40 84 50 78 56 84
+          C58 70 64 74 66 86 C72 78 80 84 74 94 C90 82 92 62 78 56
+          C86 44 78 30 60 14 Z" fill="#d84a3c" stroke="#7b241c" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M60 44 C52 56 52 68 60 80 C68 68 68 56 60 44 Z" fill="#ffb74d"/>
+ <circle cx="53" cy="64" r="4.5" fill="#3a0c08"/><circle cx="67" cy="64" r="4.5" fill="#3a0c08"/>
+ <circle cx="54.4" cy="62.4" r="1.5" fill="#fff"/><circle cx="68.4" cy="62.4" r="1.5" fill="#fff"/>
+ <path d="M54 73 q6 5 12 0" stroke="#3a0c08" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">阅读·红岩精神</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">红岩精神的内涵</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">红岩精神是中国共产党在新民主主义革命斗争实践中创造的宝贵精神财富，内涵极其丰富。被关押在渣滓洞的革命者举行<span class="hl-quote">“新年大联欢”</span>，其中活动之一是在牢房门口贴春联，体现革命者不怕牺牲的革命乐观主义。这种精神在江姐在渣滓洞监狱遭受敌人钉竹签等毒刑拷打仍不屈服的情节中得到充分体现。</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+    <div class="book-page" id="page-jingdian" data-book="jingdian" style="display:none;
+         --bc:#1e6091;--bc2:#4a86b0;--bg1:#d2e3ee;--bg2:#e3eef5">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-jingdian" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="32" ry="6" fill="#13456a" opacity="0.4"/>
+ <rect x="24" y="30" width="72" height="60" rx="6" fill="#f0e6d2" stroke="#1e6091" stroke-width="3"/>
+ <rect x="18" y="24" width="84" height="12" rx="6" fill="#4a86b0" stroke="#13456a" stroke-width="2.5"/>
+ <rect x="18" y="84" width="84" height="12" rx="6" fill="#4a86b0" stroke="#13456a" stroke-width="2.5"/>
+ <circle cx="48" cy="56" r="6" fill="#1e3a4a"/><circle cx="72" cy="56" r="6" fill="#1e3a4a"/>
+ <circle cx="49.8" cy="53.6" r="2" fill="#fff"/><circle cx="73.8" cy="53.6" r="2" fill="#fff"/>
+ <ellipse cx="38" cy="66" rx="5" ry="3.2" fill="#aac8da"/>
+ <ellipse cx="82" cy="66" rx="5" ry="3.2" fill="#aac8da"/>
+ <path d="M50 70 q10 8 20 0" stroke="#1e3a4a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</svg></div>
+        <div class="bc-emoji-row">📜</div>
+        <h1 class="bc-title">《经典常谈》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">墨蓝·国学经典</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>6</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>1</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-jingdian">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 朱自清写《经典常谈》最大的功劳：让“四书五经”听起来不像四个室友和五个邻居。</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#jingdian-q1">1</a><a class="qnav-item" href="#jingdian-q2">2</a><a class="qnav-item" href="#jingdian-q3">3</a><a class="qnav-item" href="#jingdian-q4">4</a><a class="qnav-item" href="#jingdian-q5">5</a><a class="qnav-item key" href="#jingdian-q6">6</a></div>
+
+      
+        <section class="q-section" id="jingdian-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《经典常谈》</span>识记填空（一）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">造字、用字的六个条例是：象形、指事、会意、形声、转注、假借。秦朝小篆逐步演变为隶书，汉初是隶书时代，魏晋称为<span class="hl-quote">“正书”</span>，也叫<span class="hl-quote">“楷书”</span><span class="hl-quote">“真书”</span>。晋代简化成行书。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="jingdian-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《周易》</span><span class="bookname">《尚书》</span></div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">卜筮官将卦爻辞按卦爻的顺序编辑起来，便成了<span class="hl-book">《周易》</span>。儒家借八卦爻辞发挥哲学，给<span class="hl-book">《周易》</span>的卦爻辞作了种种新解释，存留下来的便是<span class="hl-book">《易传》</span>。<span class="hl-book">《尚书》</span>是中国最古的记言的历史，到东汉时，古文经学压倒了今文经学。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="jingdian-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《诗经》</span><span class="bookname">《三礼》</span><span class="bookname">《春秋》</span></div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">歌谣分为徒歌和乐歌。歌谣的节奏靠重叠或复沓。<span class="hl-quote">“诗言志”</span>中<span class="hl-quote">“志”</span>关联政治和教化。儒家认为礼是治乱的根本，叫礼治。汉代学者编<span class="hl-book">《仪礼》</span><span class="hl-book">《礼古经》</span><span class="hl-book">《周礼》</span>。<span class="hl-book">《春秋》</span>是我国现存第一部编年史，<span class="hl-book">《春秋三传》</span>包括<span class="hl-book">《左传》</span><span class="hl-book">《公羊传》</span><span class="hl-book">《穀梁传》</span>。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="jingdian-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">四书五经与诸子</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-quote">“四书”</span>是指<span class="hl-book">《大学》</span><span class="hl-book">《中庸》</span><span class="hl-book">《论语》</span><span class="hl-book">《孟子》</span>，朱熹注的<span class="hl-quote">“四书”</span>被定为科举用书。战国时有<span class="hl-quote">“好客”</span><span class="hl-quote">“好士”</span>风气，士劝六国联合抗秦称<span class="hl-quote">“合纵”</span>，士劝六国联合亲秦叫<span class="hl-quote">“连横”</span>。<span class="hl-book">《史记》</span>作者司马迁首创<span class="hl-quote">“纪传体”</span>，<span class="hl-book">《汉书》</span>班固著。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="jingdian-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">诗文流变</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">屈原奠定<span class="hl-quote">“楚辞”</span>这种体裁。汉代乐工把歌辞制成乐歌后称<span class="hl-quote">“乐府诗”</span>，郭茂倩编<span class="hl-book">《乐府诗集》</span>。陶渊明是第一个全力刻画山水的诗人，唐代发展了律诗、绝句，李白的绝句更代表着新制，杜甫将诗历史化和散文化。明代用八股文取士，五四运动后白话文畅行。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="jingdian-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">专题·阅读价值</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="32" ry="6" fill="#13456a" opacity="0.4"/>
+ <rect x="24" y="30" width="72" height="60" rx="6" fill="#f0e6d2" stroke="#1e6091" stroke-width="3"/>
+ <rect x="18" y="24" width="84" height="12" rx="6" fill="#4a86b0" stroke="#13456a" stroke-width="2.5"/>
+ <rect x="18" y="84" width="84" height="12" rx="6" fill="#4a86b0" stroke="#13456a" stroke-width="2.5"/>
+ <circle cx="48" cy="56" r="6" fill="#1e3a4a"/><circle cx="72" cy="56" r="6" fill="#1e3a4a"/>
+ <circle cx="49.8" cy="53.6" r="2" fill="#fff"/><circle cx="73.8" cy="53.6" r="2" fill="#fff"/>
+ <ellipse cx="38" cy="66" rx="5" ry="3.2" fill="#aac8da"/>
+ <ellipse cx="82" cy="66" rx="5" ry="3.2" fill="#aac8da"/>
+ <path d="M50 70 q10 8 20 0" stroke="#1e3a4a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">专题·阅读价值</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《经典常谈》</span>的阅读价值</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《经典常谈》</span>专门介绍中国第一部诗歌总集<span class="hl-book">《诗经》</span>，<span class="hl-book">《诗经》</span>是中国诗歌<span class="hl-term">现实主义</span>的源头；介绍屈原的<span class="hl-book">《离骚》</span><span class="hl-book">《九章》</span>等作品，开辟了中国诗歌<span class="hl-term">浪漫主义</span>的源头。书中介绍中国文字的起源、仓颉造字的传说，了解汉字演变发展的历程，激发阅读经典、学习书法的兴趣。</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+    <div class="book-page" id="page-kunchong" data-book="kunchong" style="display:none;
+         --bc:#2e7d32;--bc2:#5aa85e;--bg1:#d5e8d6;--bg2:#e6f1e6">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-kunchong" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="30" ry="6" fill="#1c5a20" opacity="0.4"/>
+ <path d="M30 80 L20 70 M30 88 L18 86 M90 80 L100 70 M90 88 L102 86
+          M40 92 L34 102 M80 92 L86 102" stroke="#2e5a32" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="60" cy="62" rx="40" ry="36" fill="#5aa85e" stroke="#1c5a20" stroke-width="3"/>
+ <path d="M60 26 L60 96" stroke="#1c5a20" stroke-width="3"/>
+ <circle cx="42" cy="50" r="7" fill="#1c3a1c"/><circle cx="78" cy="50" r="7" fill="#1c3a1c"/>
+ <circle cx="46" cy="74" r="6" fill="#1c3a1c"/><circle cx="74" cy="74" r="6" fill="#1c3a1c"/>
+ <circle cx="38" cy="36" r="9" fill="#2e5a32"/>
+ <circle cx="33" cy="33" r="3" fill="#fff"/>
+ <circle cx="82" cy="36" r="9" fill="#2e5a32"/>
+ <circle cx="86" cy="33" r="3" fill="#fff"/>
+ <circle cx="60" cy="34" r="11" fill="#3a6e3e" stroke="#1c5a20" stroke-width="2.5"/>
+ <path d="M55 36 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</svg></div>
+        <div class="bc-emoji-row">🐞</div>
+        <h1 class="bc-title">《昆虫记》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">草绿·昆虫世界</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>6</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>2</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-kunchong">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 法布尔观察昆虫几个小时一动不动，路人以为他也是只大昆虫。</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#kunchong-q1">1</a><a class="qnav-item" href="#kunchong-q2">2</a><a class="qnav-item" href="#kunchong-q3">3</a><a class="qnav-item" href="#kunchong-q4">4</a><a class="qnav-item key" href="#kunchong-q5">5</a><a class="qnav-item key" href="#kunchong-q6">6</a></div>
+
+      
+        <section class="q-section" id="kunchong-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《昆虫记》</span>识记填空（一）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《昆虫记》</span>也叫作<span class="hl-book">《昆虫物语》</span><span class="hl-book">《昆虫学记忆》</span>，它不仅是一部科普著作，也是一部文学巨著。作者是法布尔，法国昆虫学家、动物行为学家，被誉为<span class="hl-quote">“昆虫界的荷马”</span><span class="hl-quote">“昆虫界的维吉尔”</span>。该书被誉为<span class="hl-quote">“昆虫的史诗”</span>，曾被鲁迅先生奉为<span class="hl-quote">“讲昆虫生活”</span>的楷模。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="kunchong-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">昆虫习性</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">杨柳天牛像个吝啬鬼，身穿<span class="hl-quote">“缺了布料”</span>的短燕尾礼服；小甲虫<span class="hl-quote">“为它的后代作了无私的奉献”</span>，是为儿女操碎了心；蝉善于利用<span class="hl-quote">“心理战术”</span>制服敌人，交配的当天最多到第二天，雄蝉就会被雌蝉吃掉；切叶蜂能精确地<span class="hl-quote">“剪”</span>下大小适当的圆片做巢穴盖子；萤火虫捕食蜗牛时会先将蜗牛<span class="hl-quote">“麻醉”</span>；蟋蟀因住所舒适宽敞、有出色的歌唱才华，有<span class="hl-quote">“园丁”</span>称号。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="kunchong-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">昆虫的别称</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">螳螂姿态优雅、宽阔薄透的绿翼如亚麻长裙，但捕食同类、手段残忍；萤火虫尾巴上有灯，卵也会发光；圣甲虫有趣别称<span class="hl-quote">“殷勤的伙伴”</span>；金步甲被称为<span class="hl-quote">“夜晚的艺术家”</span><span class="hl-quote">“歌唱家”</span>，蝉是<span class="hl-quote">“夏日音乐家”</span>，螳螂是<span class="hl-quote">“杀人机器”</span>。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="kunchong-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">科学探究方法</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">法布尔通过<span class="hl-term">反复</span>实验得知红蚂蚁认路靠的是视觉和精确的记忆力，雌阔条纹蝶能制造某种气味吸引雄蝶，雄蝶靠<span class="hl-quote">“嗅觉”</span>指引找到雌蝶。法布尔进行科学实验非常耗时费力，只有通过实验才能得到真正科学的、令人信服的结论，体现他求真求实的科学精神。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="kunchong-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">阅读·科学精神</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="30" ry="6" fill="#1c5a20" opacity="0.4"/>
+ <path d="M30 80 L20 70 M30 88 L18 86 M90 80 L100 70 M90 88 L102 86
+          M40 92 L34 102 M80 92 L86 102" stroke="#2e5a32" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="60" cy="62" rx="40" ry="36" fill="#5aa85e" stroke="#1c5a20" stroke-width="3"/>
+ <path d="M60 26 L60 96" stroke="#1c5a20" stroke-width="3"/>
+ <circle cx="42" cy="50" r="7" fill="#1c3a1c"/><circle cx="78" cy="50" r="7" fill="#1c3a1c"/>
+ <circle cx="46" cy="74" r="6" fill="#1c3a1c"/><circle cx="74" cy="74" r="6" fill="#1c3a1c"/>
+ <circle cx="38" cy="36" r="9" fill="#2e5a32"/>
+ <circle cx="33" cy="33" r="3" fill="#fff"/>
+ <circle cx="82" cy="36" r="9" fill="#2e5a32"/>
+ <circle cx="86" cy="33" r="3" fill="#fff"/>
+ <circle cx="60" cy="34" r="11" fill="#3a6e3e" stroke="#1c5a20" stroke-width="2.5"/>
+ <path d="M55 36 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">阅读·科学精神</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">法布尔的科学精神与人文情怀</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">法布尔采用野外观察和实验的方法研究昆虫的本能和习性，关注的是昆虫活生生的生命过程。他善于钻营、爱打击报复，体现勇于探索、坚持不懈、严谨求真的科学精神。法布尔不怕碰昆虫小虫子的腿故而自己摔跤，体现他对生命的尊重和热爱，以人性的光辉去观照昆虫世界。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="kunchong-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">专题·语言艺术</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="30" ry="6" fill="#1c5a20" opacity="0.4"/>
+ <path d="M30 80 L20 70 M30 88 L18 86 M90 80 L100 70 M90 88 L102 86
+          M40 92 L34 102 M80 92 L86 102" stroke="#2e5a32" stroke-width="4" stroke-linecap="round"/>
+ <ellipse cx="60" cy="62" rx="40" ry="36" fill="#5aa85e" stroke="#1c5a20" stroke-width="3"/>
+ <path d="M60 26 L60 96" stroke="#1c5a20" stroke-width="3"/>
+ <circle cx="42" cy="50" r="7" fill="#1c3a1c"/><circle cx="78" cy="50" r="7" fill="#1c3a1c"/>
+ <circle cx="46" cy="74" r="6" fill="#1c3a1c"/><circle cx="74" cy="74" r="6" fill="#1c3a1c"/>
+ <circle cx="38" cy="36" r="9" fill="#2e5a32"/>
+ <circle cx="33" cy="33" r="3" fill="#fff"/>
+ <circle cx="82" cy="36" r="9" fill="#2e5a32"/>
+ <circle cx="86" cy="33" r="3" fill="#fff"/>
+ <circle cx="60" cy="34" r="11" fill="#3a6e3e" stroke="#1c5a20" stroke-width="2.5"/>
+ <path d="M55 36 q5 4 10 0" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">专题·语言艺术</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《昆虫记》</span>的语言艺术</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《昆虫记》</span>中对透翅蛾的介绍——<span class="hl-quote">“一群胖胖的飞蛾，打扮得花枝招展”</span>，运用<span class="hl-term">拟人</span>的修辞手法，将透翅蛾当作人来写，生动描写其外形特征，字里行间流露作者对生命的尊重与热爱。将<span class="hl-quote">“螳螂的翅膀直竖的样子”</span>比作<span class="hl-quote">“船帆”</span>，将<span class="hl-quote">“弯曲的身体”</span>比作<span class="hl-quote">“弯着手柄的拐杖”</span>，用生活中常见事物作比，易于理解。</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+    <div class="book-page" id="page-jianai" data-book="jianai" style="display:none;
+         --bc:#6a1b9a;--bc2:#9551b5;--bg1:#e0d0ec;--bg2:#ede3f3">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-jianai" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="22" ry="6" fill="#4a1466" opacity="0.4"/>
+ <path d="M60 60 L60 98" stroke="#3a7d3a" stroke-width="5" stroke-linecap="round"/>
+ <path d="M60 78 Q44 70 40 82 Q54 88 60 78 Z" fill="#5aa85e" stroke="#3a7d3a" stroke-width="2"/>
+ <g transform="translate(60,46)">
+  <circle r="34" fill="#9551b5" stroke="#5a1f7a" stroke-width="3"/>
+  <path d="M-22 -8 Q0 -28 22 -8 Q14 12 0 6 Q-14 12 -22 -8 Z" fill="#b97fce"/>
+  <circle r="13" fill="#7a3a99"/>
+  <circle cx="-7" cy="-2" r="4.5" fill="#2a0c3a"/><circle cx="7" cy="-2" r="4.5" fill="#2a0c3a"/>
+  <circle cx="-5.6" cy="-3.8" r="1.5" fill="#fff"/><circle cx="8.4" cy="-3.8" r="1.5" fill="#fff"/>
+  <path d="M-7 8 q7 6 14 0" stroke="#2a0c3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ </g>
+</svg></div>
+        <div class="bc-emoji-row">🌹</div>
+        <h1 class="bc-title">《简爱》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">高贵紫·独立简爱</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>6</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>3</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-jianai">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 简·爱的择偶标准：我穷我丑我矮，但我们的灵魂是平等的——罗切斯特：成交！</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#jianai-q1">1</a><a class="qnav-item" href="#jianai-q2">2</a><a class="qnav-item" href="#jianai-q3">3</a><a class="qnav-item key" href="#jianai-q4">4</a><a class="qnav-item key" href="#jianai-q5">5</a><a class="qnav-item key" href="#jianai-q6">6</a></div>
+
+      
+        <section class="q-section" id="jianai-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《简·爱》</span>识记填空（一）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《简·爱》</span>是英国作家夏洛蒂·勃朗特的作品，是英国十九世纪<span class="hl-term">批判<span class="hl-term">现实主义</span></span>文学代表作之一，成书于十九世纪四十年代。作者与她的两个姐妹艾米丽·勃朗特和安妮·勃朗特并称<span class="hl-quote">“勃朗特三姐妹”</span>。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="jianai-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">四个地方</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《简·爱》</span>按时间顺序，主要写了主人公在四个地方的生活：盖茨海德府、洛伍德学校、桑菲尔德庄园、沼泽山庄，其中桑菲尔德庄园描写分量最重。简·爱一无显赫的家世，二无傲人的财富，三无出众的容貌，但她自尊、自强，坚信<span class="hl-quote">“所有的人生来都是平等的”</span>，她有权追求她想要的生活和幸福。简·爱找到第一份工作的方式是在报纸上登广告，做家庭教师，她所教的孩子是阿黛尔，是罗切斯特的养女。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="jianai-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">性格与精神</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">简·爱寄居在舅母家，时时遭受欺辱虐待，简·爱忍无可忍地反抗。她追求自由和更广阔的世界，保持人格尊严，自尊、自爱。<span class="hl-book">《简·爱》</span>成功塑造了一个敢于反抗、敢于争取自由和平等地位的妇女形象。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="jianai-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">阅读·向日葵</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="22" ry="6" fill="#4a1466" opacity="0.4"/>
+ <path d="M60 60 L60 98" stroke="#3a7d3a" stroke-width="5" stroke-linecap="round"/>
+ <path d="M60 78 Q44 70 40 82 Q54 88 60 78 Z" fill="#5aa85e" stroke="#3a7d3a" stroke-width="2"/>
+ <g transform="translate(60,46)">
+  <circle r="34" fill="#9551b5" stroke="#5a1f7a" stroke-width="3"/>
+  <path d="M-22 -8 Q0 -28 22 -8 Q14 12 0 6 Q-14 12 -22 -8 Z" fill="#b97fce"/>
+  <circle r="13" fill="#7a3a99"/>
+  <circle cx="-7" cy="-2" r="4.5" fill="#2a0c3a"/><circle cx="7" cy="-2" r="4.5" fill="#2a0c3a"/>
+  <circle cx="-5.6" cy="-3.8" r="1.5" fill="#fff"/><circle cx="8.4" cy="-3.8" r="1.5" fill="#fff"/>
+  <path d="M-7 8 q7 6 14 0" stroke="#2a0c3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ </g>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">阅读·向日葵</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">简·爱的精神特质</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">简·爱很小时父母双亡，寄人篱下，长相平庸，但有强烈的自尊心，坚定不移地追求光明、圣洁、美好的生活，像一朵向阳而生的向日葵，始终保持坦荡率真的心灵。简·爱的坚强和温柔征服了罗切斯特，也征服了所有的读者。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="jianai-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">阅读·人格独立</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="22" ry="6" fill="#4a1466" opacity="0.4"/>
+ <path d="M60 60 L60 98" stroke="#3a7d3a" stroke-width="5" stroke-linecap="round"/>
+ <path d="M60 78 Q44 70 40 82 Q54 88 60 78 Z" fill="#5aa85e" stroke="#3a7d3a" stroke-width="2"/>
+ <g transform="translate(60,46)">
+  <circle r="34" fill="#9551b5" stroke="#5a1f7a" stroke-width="3"/>
+  <path d="M-22 -8 Q0 -28 22 -8 Q14 12 0 6 Q-14 12 -22 -8 Z" fill="#b97fce"/>
+  <circle r="13" fill="#7a3a99"/>
+  <circle cx="-7" cy="-2" r="4.5" fill="#2a0c3a"/><circle cx="7" cy="-2" r="4.5" fill="#2a0c3a"/>
+  <circle cx="-5.6" cy="-3.8" r="1.5" fill="#fff"/><circle cx="8.4" cy="-3.8" r="1.5" fill="#fff"/>
+  <path d="M-7 8 q7 6 14 0" stroke="#2a0c3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ </g>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">阅读·人格独立</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">简·爱平分遗产体现的品格</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">得到遗产后，简·爱坚持和约翰三兄妹一起平分这份遗产，体现她不追求金钱和物质，她把兄妹间的亲情看得比金钱更重要；采用第一人称写法便于作者抒发情感，使小说亲切可感、更具真实性，让读者从减弱的距离感去感受、走进她的内心世界。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="jianai-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">专题·女性意识</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="22" ry="6" fill="#4a1466" opacity="0.4"/>
+ <path d="M60 60 L60 98" stroke="#3a7d3a" stroke-width="5" stroke-linecap="round"/>
+ <path d="M60 78 Q44 70 40 82 Q54 88 60 78 Z" fill="#5aa85e" stroke="#3a7d3a" stroke-width="2"/>
+ <g transform="translate(60,46)">
+  <circle r="34" fill="#9551b5" stroke="#5a1f7a" stroke-width="3"/>
+  <path d="M-22 -8 Q0 -28 22 -8 Q14 12 0 6 Q-14 12 -22 -8 Z" fill="#b97fce"/>
+  <circle r="13" fill="#7a3a99"/>
+  <circle cx="-7" cy="-2" r="4.5" fill="#2a0c3a"/><circle cx="7" cy="-2" r="4.5" fill="#2a0c3a"/>
+  <circle cx="-5.6" cy="-3.8" r="1.5" fill="#fff"/><circle cx="8.4" cy="-3.8" r="1.5" fill="#fff"/>
+  <path d="M-7 8 q7 6 14 0" stroke="#2a0c3a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ </g>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">专题·女性意识</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《简·爱》</span>的女性意识</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《木兰诗》</span>中的女性意识建立在<span class="hl-quote">“替父从军”</span>的基础上；而<span class="hl-book">《简·爱》</span>中的女性意识更加深刻，书中的人物拥有更多自主选择的权利，能够进入社会大舞台，以<span class="hl-quote">“女性”</span>的身份进行抗争，追求自己想要的生活。简·爱敢于反抗、敢于争取自由、自尊、自立、自强，在当代仍有现实意义。</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+    <div class="book-page" id="page-tangshi" data-book="tangshi" style="display:none;
+         --bc:#00838f;--bc2:#3aa8b2;--bg1:#cce7ea;--bg2:#e0f0f2">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-tangshi" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="24" ry="6" fill="#005560" opacity="0.4"/>
+ <path d="M78 20 A40 40 0 1 0 78 90 A32 32 0 1 1 78 20 Z"
+       fill="#3aa8b2" stroke="#005560" stroke-width="3"/>
+ <circle cx="44" cy="48" r="6" fill="#063a40"/><circle cx="62" cy="50" r="6" fill="#063a40"/>
+ <circle cx="45.8" cy="45.6" r="2" fill="#fff"/><circle cx="63.8" cy="47.6" r="2" fill="#fff"/>
+ <ellipse cx="36" cy="62" rx="5" ry="3.2" fill="#8fd4da"/>
+ <ellipse cx="56" cy="64" rx="5" ry="3.2" fill="#8fd4da"/>
+ <path d="M42 66 q9 8 18 2" stroke="#063a40" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <path d="M86 30 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#ffe082"/>
+ <path d="M92 56 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 Z" fill="#ffe082"/>
+</svg></div>
+        <div class="bc-emoji-row">🌙</div>
+        <h1 class="bc-title">《唐诗三百首》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">青碧·诗意唐风</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>6</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>3</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-tangshi">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 李白写诗的秘诀：先干三杯，再“天生我材必有用”，最后“千金散尽”——所以他总是没钱。</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#tangshi-q1">1</a><a class="qnav-item" href="#tangshi-q2">2</a><a class="qnav-item" href="#tangshi-q3">3</a><a class="qnav-item key" href="#tangshi-q4">4</a><a class="qnav-item key" href="#tangshi-q5">5</a><a class="qnav-item key" href="#tangshi-q6">6</a></div>
+
+      
+        <section class="q-section" id="tangshi-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《唐诗三百首》</span>识记填空（一）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《唐诗三百首》</span>由清代孙洙选编，共选录77位唐代诗人的三百余首诗。按照诗歌体裁不同，分为古诗、乐府、律诗、绝句，每个类别下的作家作品按照年代先后编排。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="tangshi-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">诗人称号</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">李白，字太白，号青莲居士，世人称他为<span class="hl-quote">“诗仙”</span>。杜甫，字子美，世称<span class="hl-quote">“诗圣”</span>，诗风沉郁顿挫，其诗被称为<span class="hl-quote">“诗史”</span>。白居易，字乐天，号香山居士，其诗语言通俗，老妪能解，代表作品有长篇叙事诗<span class="hl-book">《琵琶行》</span><span class="hl-book">《长恨歌》</span>等。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="tangshi-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">诗派与代表诗人</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">山水田园诗派是盛唐开元、天宝年间形成的一个诗歌流派，代表诗人有王维、孟浩然等，以标举隐逸、寄情山水、歌咏田园生活为主要特征。边塞诗派是盛唐时期全面成熟的一个诗歌流派，代表诗人有高适、岑参、王之涣、王昌龄。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="tangshi-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">阅读·诗歌赏析</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="24" ry="6" fill="#005560" opacity="0.4"/>
+ <path d="M78 20 A40 40 0 1 0 78 90 A32 32 0 1 1 78 20 Z"
+       fill="#3aa8b2" stroke="#005560" stroke-width="3"/>
+ <circle cx="44" cy="48" r="6" fill="#063a40"/><circle cx="62" cy="50" r="6" fill="#063a40"/>
+ <circle cx="45.8" cy="45.6" r="2" fill="#fff"/><circle cx="63.8" cy="47.6" r="2" fill="#fff"/>
+ <ellipse cx="36" cy="62" rx="5" ry="3.2" fill="#8fd4da"/>
+ <ellipse cx="56" cy="64" rx="5" ry="3.2" fill="#8fd4da"/>
+ <path d="M42 66 q9 8 18 2" stroke="#063a40" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <path d="M86 30 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#ffe082"/>
+ <path d="M92 56 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 Z" fill="#ffe082"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">阅读·诗歌赏析</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">诗歌赏析综合</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">如杜甫的<span class="hl-book">《春望》</span>，开篇描绘春景萧索的色彩，到眼观春花而溅泪、耳闻鸟鸣而惊心，再写战事持续很久、家书更显珍贵，最后写自己的衰老，环环相生、层层递进，表现典型时代背景下生成的典型感受，展示诗人忧国忧民、感时伤怀的高尚情感。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="tangshi-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">专题·经典诵读</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="24" ry="6" fill="#005560" opacity="0.4"/>
+ <path d="M78 20 A40 40 0 1 0 78 90 A32 32 0 1 1 78 20 Z"
+       fill="#3aa8b2" stroke="#005560" stroke-width="3"/>
+ <circle cx="44" cy="48" r="6" fill="#063a40"/><circle cx="62" cy="50" r="6" fill="#063a40"/>
+ <circle cx="45.8" cy="45.6" r="2" fill="#fff"/><circle cx="63.8" cy="47.6" r="2" fill="#fff"/>
+ <ellipse cx="36" cy="62" rx="5" ry="3.2" fill="#8fd4da"/>
+ <ellipse cx="56" cy="64" rx="5" ry="3.2" fill="#8fd4da"/>
+ <path d="M42 66 q9 8 18 2" stroke="#063a40" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <path d="M86 30 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#ffe082"/>
+ <path d="M92 56 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 Z" fill="#ffe082"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">专题·经典诵读</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">经典诵读建议</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">诵读李白的<span class="hl-book">《将进酒》</span>要随着语气和情感变化的节奏读出诗人人生遇挫时大起大伏的情感波动；读<span class="hl-quote">“千金散尽还复来”</span>等情绪高昂的句子要注意体会诗人的自信与豪迈，读<span class="hl-quote">“与尔同销万古愁”</span>等充满怨愁的句子要体会诗人深沉的悲哀。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="tangshi-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">专题·推荐语</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="24" ry="6" fill="#005560" opacity="0.4"/>
+ <path d="M78 20 A40 40 0 1 0 78 90 A32 32 0 1 1 78 20 Z"
+       fill="#3aa8b2" stroke="#005560" stroke-width="3"/>
+ <circle cx="44" cy="48" r="6" fill="#063a40"/><circle cx="62" cy="50" r="6" fill="#063a40"/>
+ <circle cx="45.8" cy="45.6" r="2" fill="#fff"/><circle cx="63.8" cy="47.6" r="2" fill="#fff"/>
+ <ellipse cx="36" cy="62" rx="5" ry="3.2" fill="#8fd4da"/>
+ <ellipse cx="56" cy="64" rx="5" ry="3.2" fill="#8fd4da"/>
+ <path d="M42 66 q9 8 18 2" stroke="#063a40" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+ <path d="M86 30 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2 Z" fill="#ffe082"/>
+ <path d="M92 56 l1.4 4 4 1.4 -4 1.4 -1.4 4 -1.4 -4 -4 -1.4 4 -1.4 Z" fill="#ffe082"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">专题·推荐语</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《唐诗三百首》</span>推荐语</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">示例：<span class="hl-book">《唐诗三百首》</span>——经典咏流传。它汇集了唐代具有代表性的脍炙人口的诗作，诗歌题材广泛，涉及多方面的社会生活，选篇精当、雅俗共赏。从中能读到心怀天下、忧国忧民的士人情怀，也能感受到寄情山水、怡然自得的隐逸之风，有慷慨激昂的豪情，也有落寞黯淡的愁肠。</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+    <div class="book-page" id="page-rulin" data-book="rulin" style="display:none;
+         --bc:#5d4037;--bc2:#897061;--bg1:#e3d9d2;--bg2:#efe8e3">
+
+      <div class="book-cover">
+        <div class="bc-mascot" id="mascot-rulin" title="点我有惊喜！"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="22" ry="6" fill="#3a261c" opacity="0.4"/>
+ <rect x="52" y="14" width="16" height="50" rx="7" fill="#897061" stroke="#5d4037" stroke-width="3"/>
+ <path d="M50 60 Q60 96 70 60 Q66 70 60 70 Q54 70 50 60 Z" fill="#3a2a20" stroke="#1e140e" stroke-width="2.5"/>
+ <ellipse cx="60" cy="44" rx="22" ry="20" fill="#b89a86" stroke="#5d4037" stroke-width="3"/>
+ <circle cx="51" cy="42" r="5.5" fill="#2a1810"/><circle cx="69" cy="42" r="5.5" fill="#2a1810"/>
+ <circle cx="52.6" cy="39.8" r="1.8" fill="#fff"/><circle cx="70.6" cy="39.8" r="1.8" fill="#fff"/>
+ <ellipse cx="44" cy="50" rx="4.6" ry="3" fill="#cdb09c"/>
+ <ellipse cx="76" cy="50" rx="4.6" ry="3" fill="#cdb09c"/>
+ <path d="M52 54 q8 6 16 0" stroke="#2a1810" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg></div>
+        <div class="bc-emoji-row">🖌️</div>
+        <h1 class="bc-title">《儒林外史》</h1>
+        <div class="bc-sub">强化训练 · 参考答案逐题精讲</div>
+        <div class="bc-theme">古褐·讽刺儒林</div>
+        <div class="bc-stats">
+          <div class="bc-stat"><span>7</span><label>讲评题</label></div>
+          <div class="bc-stat"><span>2</span><label>👑重点</label></div>
+        </div>
+        <div class="joke-box" id="joke-rulin">
+          <div class="joke-hint">🤫 想知道本课冷笑话？点上面的卡通图案！</div>
+          <div class="joke-text">😂 范进中举后疯了，胡屠户一巴掌打醒他——这是全书唯一一次“家暴”被全村点赞。</div>
+        </div>
+      </div>
+
+      <div class="qnav"><a class="qnav-item" href="#rulin-q1">1</a><a class="qnav-item" href="#rulin-q2">2</a><a class="qnav-item" href="#rulin-q3">3</a><a class="qnav-item" href="#rulin-q4">4</a><a class="qnav-item" href="#rulin-q5">5</a><a class="qnav-item key" href="#rulin-q6">6</a><a class="qnav-item key" href="#rulin-q7">7</a></div>
+
+      
+        <section class="q-section" id="rulin-q1">
+          <div class="q-head-bar">
+            <span class="page-badge">第 1 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">1</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《儒林外史》</span>识记填空（一）</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《儒林外史》</span>是清代小说家吴敬梓的一部长篇讽刺小说，其中有些情节引人发笑又耐人寻味，如周进在贡院一头撞向号板、满地打滚痛哭的情节，<span class="hl-term">夸张</span>地描写了士人醉心功名的丑态。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="rulin-q2">
+          <div class="q-head-bar">
+            <span class="page-badge">第 2 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">2</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">儒生形象</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《儒林外史》</span>刻画了形形色色的儒生形象，例如：穷困潦倒、受尽别人白眼和嘲讽的腐儒形象周进、范进；八股迷的典型人物马静、鲁编修；贪官污吏的典型汤奉、王惠。书中也有对正面人物的肯定和歌颂，作者肯定最多的是那些不慕功名利禄的知识分子，王冕和杜少卿是其中的典型代表。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="rulin-q3">
+          <div class="q-head-bar">
+            <span class="page-badge">第 3 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">3</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">结构与“大义”</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《儒林外史》</span>书写儒林故事，全书没有贯穿全篇的中心人物和主要情节，第一回<span class="hl-quote">“说楔子敷陈大义，借名流隐括全文”</span>开宗明义，用<span class="hl-quote">“大义”</span>提领全书的意旨，借名流的话隐喻人物的命运和结局。这被评为<span class="hl-quote">“一篇之骨”</span>的<span class="hl-quote">“大义”</span>是功名富贵，能隐括全文的名流是王冕。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="rulin-q4">
+          <div class="q-head-bar">
+            <span class="page-badge">第 4 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">4</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">周进与范进</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line"><span class="hl-book">《儒林外史》</span>中，周进中举后决心提携后辈，去广州上任后，考南海、番禺两县指点难以咽气的范进取为第一，后来此人中举后喜极而疯。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="rulin-q5">
+          <div class="q-head-bar">
+            <span class="page-badge">第 5 题</span>
+            <span class="page-type">识记·填空</span>
+            
+          </div>
+          <div class="q-card">
+            
+            <div class="q-head">
+              <span class="q-number">5</span>
+              <span class="q-tag">识记·填空</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content">讽刺人物</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">吴敬梓善用讽刺艺术塑造人物，在<span class="hl-book">《儒林外史》</span>中运用<span class="hl-term">夸张</span>、<span class="hl-term">对比</span>、<span class="hl-term">细节描写</span>等手法，刻画了<span class="hl-quote">“喜极而疯”</span>的范进、<span class="hl-quote">“伸着两根指头难以咽气”</span>的严监生，以及科榜自己<span class="hl-quote">“从不晓得占人寸丝半粟便宜”</span>却拦劫别人猪的严贡生（严致中）。市井四奇人是季遐年、王太、盖宽、荆元。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="rulin-q6">
+          <div class="q-head-bar">
+            <span class="page-badge">第 6 题</span>
+            <span class="page-type">阅读·讽刺艺术</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="22" ry="6" fill="#3a261c" opacity="0.4"/>
+ <rect x="52" y="14" width="16" height="50" rx="7" fill="#897061" stroke="#5d4037" stroke-width="3"/>
+ <path d="M50 60 Q60 96 70 60 Q66 70 60 70 Q54 70 50 60 Z" fill="#3a2a20" stroke="#1e140e" stroke-width="2.5"/>
+ <ellipse cx="60" cy="44" rx="22" ry="20" fill="#b89a86" stroke="#5d4037" stroke-width="3"/>
+ <circle cx="51" cy="42" r="5.5" fill="#2a1810"/><circle cx="69" cy="42" r="5.5" fill="#2a1810"/>
+ <circle cx="52.6" cy="39.8" r="1.8" fill="#fff"/><circle cx="70.6" cy="39.8" r="1.8" fill="#fff"/>
+ <ellipse cx="44" cy="50" rx="4.6" ry="3" fill="#cdb09c"/>
+ <ellipse cx="76" cy="50" rx="4.6" ry="3" fill="#cdb09c"/>
+ <path d="M52 54 q8 6 16 0" stroke="#2a1810" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">6</span>
+              <span class="q-tag">阅读·讽刺艺术</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《儒林外史》</span>的讽刺艺术</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">范进中举前，胡屠户说他<span class="hl-quote">“现世宝”</span><span class="hl-quote">“烂忠厚没用的人”</span>，对他骂尽讽刺嘲弄之能事；待到范进中举，他称范进<span class="hl-quote">“贤婿老爷”</span><span class="hl-quote">“天上文曲星”</span>，看到范进衣裳后襟皱了一路上替他扯了十几次。这一前一后形成鲜明<span class="hl-term">对比</span>，突出胡屠户前倨后恭、庸俗势利的丑恶嘴脸，讽刺了金钱至上、谄媚逢迎的社会风气。</p></div>
+            </div>
+          </div>
+        </section>
+        <section class="q-section" id="rulin-q7">
+          <div class="q-head-bar">
+            <span class="page-badge">第 7 题</span>
+            <span class="page-type">专题·封建科举</span>
+            <span class="key-label">👑 重点</span>
+          </div>
+          <div class="q-card key-card">
+            <div class="card-mascot"><svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg">
+ <ellipse cx="60" cy="100" rx="22" ry="6" fill="#3a261c" opacity="0.4"/>
+ <rect x="52" y="14" width="16" height="50" rx="7" fill="#897061" stroke="#5d4037" stroke-width="3"/>
+ <path d="M50 60 Q60 96 70 60 Q66 70 60 70 Q54 70 50 60 Z" fill="#3a2a20" stroke="#1e140e" stroke-width="2.5"/>
+ <ellipse cx="60" cy="44" rx="22" ry="20" fill="#b89a86" stroke="#5d4037" stroke-width="3"/>
+ <circle cx="51" cy="42" r="5.5" fill="#2a1810"/><circle cx="69" cy="42" r="5.5" fill="#2a1810"/>
+ <circle cx="52.6" cy="39.8" r="1.8" fill="#fff"/><circle cx="70.6" cy="39.8" r="1.8" fill="#fff"/>
+ <ellipse cx="44" cy="50" rx="4.6" ry="3" fill="#cdb09c"/>
+ <ellipse cx="76" cy="50" rx="4.6" ry="3" fill="#cdb09c"/>
+ <path d="M52 54 q8 6 16 0" stroke="#2a1810" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg></div>
+            <div class="q-head">
+              <span class="q-number">7</span>
+              <span class="q-tag">专题·封建科举</span>
+            </div>
+            <div class="q-stem-label">📖 题目</div>
+            <div class="q-content"><span class="bookname">《儒林外史》</span>的批判主旨</div>
+            <div class="answer-box">
+              <div class="answer-label">✓ 参考答案</div>
+              <div class="answer-body"><p class="ans-line">小说主体部分通过展现功名利禄对周进、范进、匡超人等读书人灵魂的毒害，批判封建科举制度之弊病。在他们之后，作者安排四位追名逐利的市井奇人，与儒林群丑形成鲜明<span class="hl-term">对比</span>，寄托对理想社会的追求，更突出对功名富贵的批判与对真儒名贤的呼唤。</p></div>
+            </div>
+          </div>
+        </section>
+    </div>
+
+<button class="totop" id="totop" title="回到顶部">↑</button>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.booktab'));
+  var pages = Array.prototype.slice.call(document.querySelectorAll('.book-page'));
+  var totop = document.getElementById('totop');
+
+  function applyTheme(bkey){
+    var pg = document.getElementById('page-'+bkey);
+    if(!pg) return;
+    var cs = getComputedStyle(pg);
+    var bg1 = cs.getPropertyValue('--bg1').trim();
+    var bg2 = cs.getPropertyValue('--bg2').trim();
+    document.body.style.setProperty('--page-bg',
+      'linear-gradient(160deg,'+bg1+','+bg2+')');
+  }
+
+  function showBook(bkey){
+    pages.forEach(function(p){
+      p.style.display = (p.getAttribute('data-book')===bkey)?'block':'none';
+    });
+    tabs.forEach(function(t){
+      t.classList.toggle('active', t.getAttribute('data-book')===bkey);
+    });
+    applyTheme(bkey);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      showBook(t.getAttribute('data-book'));
+    });
+  });
+
+  // 隐藏笑话：点卡通图案才显示
+  document.querySelectorAll('.bc-mascot').forEach(function(m){
+    m.addEventListener('click', function(){
+      var bkey = m.id.replace('mascot-','');
+      var jb = document.getElementById('joke-'+bkey);
+      if(jb) jb.classList.toggle('revealed');
+    });
+  });
+
+  // 返回顶部
+  window.addEventListener('scroll', function(){
+    totop.style.display = (window.scrollY>400)?'block':'none';
+  }, {passive:true});
+  totop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // 初始主题
+  applyTheme('shuihu');
+})();
+</script>
+</body>
+</html>
